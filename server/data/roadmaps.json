@@ -1,0 +1,366 @@
+[
+  {
+    "id": "roadmap-year-1",
+    "title": "Year 1: Foundations & First Steps",
+    "targetYear": 1,
+    "targetAudience": "Freshmen — Semester 1 & 2",
+    "estimatedTime": "2 Semesters (~8 hrs/week)",
+    "description": "Your first year is about building unshakeable confidence, not perfection. Master one language, make your first project live on the internet, decode the hidden rules of college, and take your first steps toward the tech world.",
+    "category": "Foundations",
+    "yearBadge": "1st Year",
+    "yearColor": "emerald",
+    "whatToIgnore": [
+      "LeetCode Hard/Medium problem grinding — it will only cause panic and kill motivation.",
+      "Learning 3 programming languages at once — pick Python OR JavaScript and go deep.",
+      "Expensive bootcamps and paid certificates — the best resources are 100% free.",
+      "Job boards requiring '3+ years experience' — those aren't for you yet.",
+      "Worrying if classmates 'seem smarter' — most are just bluffing with louder confidence."
+    ],
+    "milestones": [
+      {
+        "id": "ms-y1-setup",
+        "title": "Milestone 1: Demystifying Your Computer & Dev Setup",
+        "summary": "Turn your laptop into a safe, powerful coding playground without fear of breaking anything.",
+        "semester": "Semester 1",
+        "tasks": [
+          {
+            "id": "task-vscode",
+            "title": "Install VS Code (Your Code Editor)",
+            "plainWhy": "Think of VS Code like Microsoft Word, but designed specifically for code with color-coding and helpful typo warnings. Every professional developer uses it.",
+            "estimatedTime": "20 mins",
+            "howTo": "Download the free VS Code editor, create a starter folder on your desktop, and add a syntax formatting extension. That's it — you're set up like a pro.",
+            "freeResource": null,
+            "seniorTip": "Don't waste 2 hours picking the perfect color theme. Just pick one and start coding."
+          },
+          {
+            "id": "task-terminal",
+            "title": "Learn 5 Basic Terminal Commands",
+            "plainWhy": "Instead of clicking mouse icons to open folders, you can type short 2-letter commands. This is how every developer works and it's what makes you look experienced.",
+            "estimatedTime": "35 mins",
+            "howTo": "Open Terminal (Mac) or Command Prompt (Windows). Learn only these 5: pwd (where am I?), ls / dir (list files), cd (enter a folder), mkdir (create new folder), clear (clean the screen).",
+            "freeResource": null,
+            "seniorTip": "If terminal ever freezes or gets stuck — press Ctrl + C. It never breaks anything."
+          },
+          {
+            "id": "task-github-account",
+            "title": "Create GitHub Profile & Upload Your First File",
+            "plainWhy": "GitHub is your public portfolio. Recruiters check it to see you're actively learning. Creating an account today starts your visible journey — even if you only upload a text file.",
+            "estimatedTime": "40 mins",
+            "howTo": "Sign up with your college email at github.com to unlock the free GitHub Student Developer Pack worth $200,000 in tools. Create a repo called 'my-first-steps' and upload any file — even a README.txt saying 'Hello World'.",
+            "freeResource": {
+              "name": "GitHub Student Developer Pack (Free tools with college email)",
+              "url": "https://education.github.com/pack"
+            },
+            "seniorTip": "With your student email you get FREE GitHub Copilot AI and free domain names. Don't pay for these!"
+          }
+        ]
+      },
+      {
+        "id": "ms-y1-first-project",
+        "title": "Milestone 2: Build Your First Clickable Project",
+        "summary": "Move beyond boring console programs to something you can actually click, share with family, and put on a resume.",
+        "semester": "Semester 1–2",
+        "tasks": [
+          {
+            "id": "task-portfolio-site",
+            "title": "Build a 1-Page Personal Bio Website",
+            "plainWhy": "Having a live link at yourname.github.io gives you a URL you can share with recruiters, professors, and scholarship committees. It makes you look 10x more serious than classmates who haven't done it.",
+            "estimatedTime": "3 hours",
+            "howTo": "Write a clean HTML/CSS page with: your name, a photo or avatar, 3 things you're learning, links to your GitHub and LinkedIn. Deploy it free using GitHub Pages (it's just a toggle in settings).",
+            "freeResource": null,
+            "seniorTip": "Show it to someone at home. Seeing your own creation live on the internet will cure 50% of your imposter syndrome instantly."
+          },
+          {
+            "id": "task-micro-project",
+            "title": "Build One Micro Interactive Tool (Flashcards or Budget Calculator)",
+            "plainWhy": "Teaches you JavaScript variables, if/else logic, and functions by solving a real need — like tracking weekly college expenses or quizzing yourself on college jargon terms.",
+            "estimatedTime": "4 hours",
+            "howTo": "Create a tool with an input box, a button, and an output display. For example: a 'First-Gen Jargon Flashcard App' or a 'Weekly Textbook Expense Tracker'. Keep it to under 50 lines of code.",
+            "freeResource": null,
+            "seniorTip": "A working 30-line app you wrote yourself is worth 1000x more than an unfinished copy-paste clone tutorial."
+          }
+        ]
+      },
+      {
+        "id": "ms-y1-college-hidden-rules",
+        "title": "Milestone 3: Cracking the Hidden Curriculum of College",
+        "summary": "Master the unwritten rules: approaching professors, joining clubs without feeling like an outsider, and studying efficiently.",
+        "semester": "Semester 2",
+        "tasks": [
+          {
+            "id": "task-office-hours",
+            "title": "Visit Professor Office Hours Once (Zero Pressure)",
+            "plainWhy": "Professors write recommendation letters and hire research assistants from the students who visit office hours. Most first-gen students never go — which means just showing up once puts you ahead.",
+            "estimatedTime": "20 mins",
+            "howTo": "Walk in during their posted hours and say: 'Hi Professor [Name], I am [Your Name], a first-year student. I found the example from Tuesday's lecture interesting and wanted to ask how that connects to real industry systems.'",
+            "seniorTip": "Professors are often bored during office hours waiting for someone to show up. They will be genuinely pleased to see you."
+          },
+          {
+            "id": "task-join-club",
+            "title": "Attend 1 Tech Club Meeting or Hackathon as a Total Beginner",
+            "plainWhy": "Making 1 or 2 friends who are also learning gives you study partners, project teammates, and emotional support through the hard semesters.",
+            "estimatedTime": "1–2 hours",
+            "howTo": "Find your university's Google Developer Student Club (GDSC), ACM, or IEEE chapter. Attend the first general meeting. You don't need to know anything to attend — it's explicitly open to beginners.",
+            "freeResource": {
+              "name": "Google Developer Student Clubs Finder",
+              "url": "https://developers.google.com/community/gdsc"
+            },
+            "seniorTip": "If you see someone standing alone at the meeting, say 'Is this your first time too?' — that's how most tech friendships start."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roadmap-year-2",
+    "title": "Year 2: Build Real Things & Explore Tech",
+    "targetYear": 2,
+    "targetAudience": "Sophomores — Semester 3 & 4",
+    "estimatedTime": "2 Semesters (~10 hrs/week)",
+    "description": "By Year 2, you have foundations in place. Now you build a real full-stack project, explore which tech path excites you, apply to freshman/sophomore internship programs, and start leveraging campus relationships.",
+    "category": "Build & Explore",
+    "yearBadge": "2nd Year",
+    "yearColor": "blue",
+    "whatToIgnore": [
+      "Tutorial Hell — watching 40-hour video courses without typing any code yourself.",
+      "Switching languages again — deepen what you already know before adding more.",
+      "Applying to jobs requiring 3+ years experience — target sophomore-specific programs only.",
+      "Skipping networking with seniors — they know which professors give research opportunities."
+    ],
+    "milestones": [
+      {
+        "id": "ms-y2-fullstack",
+        "title": "Milestone 1: Build a Full-Stack CRUD Application",
+        "summary": "Create a real app that reads and writes data — this is the standard for software engineering internship applications.",
+        "semester": "Semester 3",
+        "tasks": [
+          {
+            "id": "task-learn-react",
+            "title": "Learn React Basics — Build a UI Component Library",
+            "plainWhy": "React is used by Facebook, Netflix, and Airbnb. Knowing even basic React puts you in the top 10% of Year 2 students for internship applications.",
+            "estimatedTime": "3 weeks (1 hr/day)",
+            "howTo": "Start with the official React Docs quick-start tutorial (react.dev). Build 3 components: a Navbar, a Card, and a Form. Don't use any frameworks yet — just plain React with Vite.",
+            "freeResource": {
+              "name": "React Official Tutorial (Free, Interactive, Beginner-Friendly)",
+              "url": "https://react.dev/learn"
+            },
+            "seniorTip": "Build something personally meaningful — a 'First-Gen Resource Finder' or 'Scholarship Deadline Tracker'. Projects with a story behind them interview better."
+          },
+          {
+            "id": "task-build-crud-app",
+            "title": "Build a Full-Stack App with Node.js + Express + MongoDB",
+            "plainWhy": "A full-stack app means you built the front-end (what users see) AND the back-end (the server that saves their data). This is what most Software Engineering internships expect.",
+            "estimatedTime": "4–6 weeks",
+            "howTo": "Create a Notes app or Task Manager with: React frontend, Express.js REST API, and a database (like MongoDB or PostgreSQL). Focus on wiring up Create, Read, Update, and Delete routes cleanly.",
+            "freeResource": null,
+            "seniorTip": "Add a 'What I Learned' section to your GitHub README. Recruiters love seeing students who can reflect on their own growth."
+          }
+        ]
+      },
+      {
+        "id": "ms-y2-internship-hunt",
+        "title": "Milestone 2: Apply to Sophomore Internship Programs",
+        "summary": "Target programs specifically designed for 2nd-year students — these have far less competition than general internships.",
+        "semester": "Semester 3 (Apply Aug–Nov)",
+        "tasks": [
+          {
+            "id": "task-build-resume-y2",
+            "title": "Upgrade to a Full Technical Resume",
+            "plainWhy": "Your Year 1 resume listed coursework. Your Year 2 resume should lead with your full-stack project, GitHub link, and any club leadership — this is what gets you past automated screening.",
+            "estimatedTime": "2 hours",
+            "howTo": "Use a clean single-column technical resume format. List Projects first, then Education, then Skills. Each project bullet should follow: '[Action verb] [what you built] using [technologies] resulting in [outcome]'. E.g. 'Built a full-stack task manager serving 50+ test users.'",
+            "freeResource": null,
+            "seniorTip": "Part-time jobs (retail, tutoring, food service) absolutely go on the resume. They prove reliability, communication, and work ethic."
+          },
+          {
+            "id": "task-apply-exploratory",
+            "title": "Apply to Google STEP and Microsoft Explore",
+            "plainWhy": "These programs were created specifically for 1st and 2nd year students who have never had a corporate internship. Applications open in August — most students miss them by applying in January.",
+            "estimatedTime": "3–4 hours for applications",
+            "howTo": "Check the Opportunities tab for direct links and checklists. Applications open late August. Write your essay around your first-gen journey and what you plan to do with tech skills.",
+            "freeResource": {
+              "name": "Opportunities Feed → Freshman/Sophomore Programs",
+              "url": "#opportunities"
+            },
+            "seniorTip": "Apply even if you feel 'not ready'. These programs receive thousands of applications from students who also felt not ready — and many of them got in."
+          }
+        ]
+      },
+      {
+        "id": "ms-y2-open-source",
+        "title": "Milestone 3: Make Your First Open Source Contribution",
+        "summary": "Contribute to a real software project used by people around the world — a career-defining achievement for a 2nd-year student.",
+        "semester": "Semester 4",
+        "tasks": [
+          {
+            "id": "task-first-pr",
+            "title": "Submit Your First Pull Request to an Open Source Project",
+            "plainWhy": "A merged Pull Request proves you can work professionally with a global team. Even fixing a typo in documentation counts and shows up on your GitHub profile.",
+            "estimatedTime": "2–3 hours",
+            "howTo": "Search GitHub for 'good first issue' OR 'documentation' labels in beginner-friendly open-source repositories you already use. Fork the repo, create a branch, fix the issue, and submit a PR with a clear description.",
+            "freeResource": null,
+            "seniorTip": "Comment on the issue before diving in: 'Hi! I'm a 2nd-year student interested in working on this. Is it still open?' — maintainers love proactive communicators."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roadmap-year-3",
+    "title": "Year 3: Specialize & Get Real Industry Experience",
+    "targetYear": 3,
+    "targetAudience": "Juniors — Semester 5 & 6",
+    "estimatedTime": "2 Semesters (~12 hrs/week)",
+    "description": "Year 3 is when careers are made. You pick your specialization, land your first real SWE internship, build a standout capstone project, and start preparing for full-time hiring. This is the most critical year.",
+    "category": "Specialize & Intern",
+    "yearBadge": "3rd Year",
+    "yearColor": "purple",
+    "whatToIgnore": [
+      "Randomly applying to 200 companies with no personalization — quality beats quantity.",
+      "Skipping peer mock interviews — doing even 3 practice interviews doubles your offer rate.",
+      "Waiting to 'feel ready' before applying — you will never feel 100% ready. Apply anyway.",
+      "Neglecting your mental health during recruiting season — it's a marathon, not a sprint."
+    ],
+    "milestones": [
+      {
+        "id": "ms-y3-specialization",
+        "title": "Milestone 1: Choose & Build in Your Specialization",
+        "summary": "Stop being a generalist — pick one technical area and go deeper than 90% of your peers.",
+        "semester": "Semester 5",
+        "tasks": [
+          {
+            "id": "task-pick-specialization",
+            "title": "Choose Your Tech Specialization",
+            "plainWhy": "Companies hire for specific roles: Frontend Dev, Backend Dev, ML Engineer, Mobile Dev, etc. Saying 'I know a bit of everything' doesn't stand out. Saying 'I specialize in React and built 3 production apps' does.",
+            "estimatedTime": "1 week (reflection + research)",
+            "howTo": "Look at your past projects — what did you enjoy building most? Talk to alumni in different roles using the Find a Mentor tab. Consider: web frontend, backend/APIs, data science/ML, mobile, or DevOps. Pick one and go all in for 6 months.",
+            "freeResource": null,
+            "seniorTip": "Pick based on what you enjoy, not what pays most right now. Unhappy engineers in high-paying roles switch jobs frequently anyway."
+          },
+          {
+            "id": "task-capstone-project",
+            "title": "Build a Capstone Project That Solves a Real Problem",
+            "plainWhy": "A capstone project is your single best interview asset. It should be deployed, have real users (even 5 friends), and have a problem statement you can explain in 30 seconds.",
+            "estimatedTime": "6–8 weeks",
+            "howTo": "Solve a problem you personally experienced — finding scholarships, campus navigation, or meal planning on a tight budget. Deploy your frontend & backend using student-friendly free cloud hosting and write a compelling README.",
+            "freeResource": null,
+            "seniorTip": "If your capstone helped even 10 people, mention it. 'This app was used by 10 first-gen students in my dorm' is 10x more compelling than 'personal project'."
+          }
+        ]
+      },
+      {
+        "id": "ms-y3-interview-prep",
+        "title": "Milestone 2: Technical Interview Preparation",
+        "summary": "Prepare strategically for tech interviews — without quitting sleep or burning out.",
+        "semester": "Semester 5–6",
+        "tasks": [
+          {
+            "id": "task-dsa-basics",
+            "title": "Learn Core DSA Patterns (Not All 1000 LeetCode Problems)",
+            "plainWhy": "90% of coding interviews test the same 15 core patterns: arrays, hashmaps, two pointers, sliding window, BFS/DFS, binary search, and dynamic programming basics. You don't need to memorize 500 problems.",
+            "estimatedTime": "6–8 weeks (1 hour/day)",
+            "howTo": "Follow Neetcode.io's 'Neetcode 150' list in order. Solve each problem yourself before watching the solution. Keep a 'patterns notebook' where you write in plain English what each solution pattern does.",
+            "freeResource": {
+              "name": "Neetcode 150 — Structured DSA Prep (Free)",
+              "url": "https://neetcode.io/practice"
+            },
+            "seniorTip": "Quality over quantity. Solving 50 problems deeply (understanding every line) beats grinding 300 problems you can't explain."
+          },
+          {
+            "id": "task-mock-interviews",
+            "title": "Complete 5 Peer Mock Technical Interviews",
+            "plainWhy": "90% of students who fail interviews fail because of nerves and communication — NOT because they don't know the answer. Speaking your thought process out loud while coding is a learnable skill.",
+            "estimatedTime": "5 sessions × 1 hour",
+            "howTo": "Partner with a classmate or book a mock session with a Verified Mentor on CluedUp and alternate being interviewer/interviewee under a timer. After each session, write 1 thing you did well and 1 thing to improve.",
+            "freeResource": null,
+            "seniorTip": "The first mock interview will feel terrible. That's the point — better to bomb in practice than in a real interview."
+          }
+        ]
+      },
+      {
+        "id": "ms-y3-internship",
+        "title": "Milestone 3: Land Your First Real SWE Internship",
+        "summary": "Apply strategically, leverage alumni networks, and convert referrals into offers.",
+        "semester": "Semester 5 (Apply early fall!)",
+        "tasks": [
+          {
+            "id": "task-alumni-outreach",
+            "title": "Get 3 Alumni Referrals Using LinkedIn",
+            "plainWhy": "A referral from an internal employee gets your resume seen by an actual human recruiter instead of an AI filter. It doubles or triples your interview chance — especially if your resume isn't from a 'brand name' college.",
+            "estimatedTime": "3 hours total (1 hour/week)",
+            "howTo": "On LinkedIn, find alumni from your university who work at companies you want to intern at. Send a warm, polite 3-sentence message asking for a 10-minute call. After the call, politely ask if they'd be comfortable submitting your resume internally.",
+            "seniorTip": "Alumni from your specific college are incredibly likely to respond because you share a bond. A 2-line connection is enough."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roadmap-year-4",
+    "title": "Year 4: Career Launch & Full-Time Transition",
+    "targetYear": 4,
+    "targetAudience": "Seniors — Semester 7 & 8",
+    "estimatedTime": "2 Semesters (~8 hrs/week)",
+    "description": "Year 4 is about converting everything you've built into your first full-time offer — and doing it without losing yourself in the process. Evaluate offers calmly, mentor those coming up behind you, and cross the finish line.",
+    "category": "Career Launch",
+    "yearBadge": "4th Year",
+    "yearColor": "amber",
+    "whatToIgnore": [
+      "Accepting the first offer out of desperation — give yourself 2 weeks to compare options.",
+      "Thinking you must join a FAANG company — hundreds of amazing companies exist beyond the top 5.",
+      "Stopping learning because you have an offer — the first 6 months on the job determine your trajectory.",
+      "Comparing your offer to others publicly — it creates anxiety and damages relationships."
+    ],
+    "milestones": [
+      {
+        "id": "ms-y4-full-time-apps",
+        "title": "Milestone 1: Full-Time Job Search Strategy",
+        "summary": "Apply with precision and intention — not by spray-and-pray applying to 300 companies.",
+        "semester": "Semester 7 (Apply Aug–Nov)",
+        "tasks": [
+          {
+            "id": "task-target-company-list",
+            "title": "Build a Target Company List of 30–40 Companies",
+            "plainWhy": "Instead of randomly applying to everything, targeting 30–40 companies lets you personalize each application. First-gen students often overlook mid-size companies that are easier to get into AND often pay very competitively.",
+            "estimatedTime": "3–4 hours",
+            "howTo": "Research entry-level roles and team culture for your city, check alumni connections on LinkedIn, and read engineering team blogs. Include: 5–10 aspirational (big tech), 15–20 mid-size, and 5–10 small startups. Prioritize companies with strong diversity & first-gen alumni programs.",
+            "freeResource": null,
+            "seniorTip": "Some of the best-paying and most fulfilling first jobs are at mid-size companies (100–2000 employees) where you get real ownership and visibility fast."
+          }
+        ]
+      },
+      {
+        "id": "ms-y4-give-back",
+        "title": "Milestone 2: Become the Senior Others Wished They Had",
+        "summary": "One of the most powerful things a first-gen senior can do is mentor next year's freshmen. The cycle ends with you.",
+        "semester": "Semester 8",
+        "tasks": [
+          {
+            "id": "task-mentor-juniors",
+            "title": "Become a Verified Mentor on CluedUp",
+            "plainWhy": "You now know everything that freshmen in your position desperately needed to hear in Semester 1. Sharing that knowledge costs you 15 minutes per week and can redirect a student's entire trajectory.",
+            "estimatedTime": "30–60 mins to set up, then 15 min/week",
+            "howTo": "Apply to become a Verified Mentor on this platform. Share 1 real story about a mistake you made, 1 thing that helped you most, and 1 piece of advice you'd give your first-year self.",
+            "freeResource": {
+              "name": "Apply via the Mentor tab — Become a Verified First-Gen Mentor",
+              "url": "#mentors"
+            },
+            "seniorTip": "The students you mentor may one day refer you to their teams, invest in your startup, or collaborate on projects. Giving back compounds."
+          },
+          {
+            "id": "task-write-your-story",
+            "title": "Write a LinkedIn Post About Your First-Gen Journey",
+            "plainWhy": "Your story — going from zero industry connections to a full-time offer — is exactly what thousands of first-gen students right now need to read. And it makes recruiters notice you as someone with leadership and perspective.",
+            "estimatedTime": "1 hour",
+            "howTo": "Write honestly: where you started, what confused you, who helped you, the mistakes you made, and where you're headed. Tag it with #FirstGenProfessional. These posts routinely get thousands of views and change lives.",
+            "freeResource": {
+              "name": "LinkedIn — Free Professional Posting Platform",
+              "url": "https://linkedin.com"
+            },
+            "seniorTip": "Your vulnerability and honesty is your greatest professional differentiator. No amount of technical credentials replaces a compelling human story."
+          }
+        ]
+      }
+    ]
+  }
+]

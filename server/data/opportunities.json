@@ -1,0 +1,265 @@
+[
+  {
+    "id": "opp-swe-summer-intern",
+    "title": "Software Engineering (SWE) Summer Internship 2025/2026",
+    "type": "internship",
+    "category": "Junior Summer SWE Internship",
+    "provider": "Top Tech & Mid-Size Companies (Google, Microsoft, Stripe, Atlassian, Adobe)",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
+    "targetAudience": "3rd Year (Junior) Undergraduate Students",
+    "awardOrStipend": "Paid (~$50–$65/hr) + Full Housing Stipend ($8,000–$10,000)",
+    "deadline": "Rolling (Opens July–November annually)",
+    "status": "Active",
+    "difficultyLevel": "Technical Interview Ready",
+    "plainEnglishSummary": "The gold-standard summer software engineering internship for juniors. You spend 12 weeks embedded in a production engineering team writing code that ships to millions of users, with 80%+ converting directly into full-time job offers for after graduation.",
+    "whyFirstGenShouldApply": "Landing a junior SWE internship is the single highest-return achievement in college. Getting an early offer in summer before senior year eliminates senior-year job hunting panic completely.",
+    "eligibilityRequirements": [
+      "Currently enrolled in 3rd year (Junior) of a bachelor's degree graduating within 1 year",
+      "Proficiency in at least one object-oriented or scripting language (Python, Java, TypeScript, C++)",
+      "Comfort with core data structures (HashMaps, Arrays, Trees, Two-Pointers)"
+    ],
+    "applicationChecklist": [
+      "1-page resume leading with Projects and Technical Skills",
+      "GitHub link with at least 1 deployed full-stack project or significant open-source contribution",
+      "Targeted internal referral via university alumni on LinkedIn"
+    ],
+    "tags": ["internship", "junior", "year_3", "tech", "paid", "first_gen"],
+    "applyUrl": "https://buildyourfuture.withgoogle.com/internships"
+  },
+  {
+    "id": "opp-google-step",
+    "title": "Google STEP Internship (Student Training in Engineering Program)",
+    "type": "internship",
+    "category": "Freshman & Sophomore Internship",
+    "provider": "Google",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
+    "targetAudience": "1st & 2nd Year College Students",
+    "awardOrStipend": "Paid (~$45-55/hr) + Full Housing & Relocation Assistance",
+    "deadline": "Rolling (Opens Aug/Sep annually)",
+    "status": "Upcoming",
+    "difficultyLevel": "Beginner Friendly",
+    "plainEnglishSummary": "A 12-week summer program created specifically for 1st and 2nd year students who have historically had less access to tech careers. You work in pods of 3 students alongside a Google engineer mentor on a real Google product.",
+    "whyFirstGenShouldApply": "You do NOT need prior internship experience or advanced algorithms. They test your basic coding knowledge and how excited you are to learn.",
+    "eligibilityRequirements": [
+      "Currently enrolled as a 1st or 2nd year bachelor's student",
+      "Have taken or currently taking 1 or 2 introductory computer science courses",
+      "Demonstrated interest in software engineering"
+    ],
+    "applicationChecklist": [
+      "1-page resume listing intro college classes and any personal or club project",
+      "Unofficial transcript showing current semester courses",
+      "Short answers explaining your passion for tech and collaborative projects"
+    ],
+    "tags": ["1st_semester", "2nd_semester", "freshman", "sophomore", "first_gen", "tech", "paid", "underrepresented"],
+    "applyUrl": "https://buildyourfuture.withgoogle.com/programs/step"
+  },
+  {
+    "id": "opp-microsoft-explore",
+    "title": "Microsoft Explore Program",
+    "type": "internship",
+    "category": "Freshman & Sophomore Internship",
+    "provider": "Microsoft",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
+    "targetAudience": "1st & 2nd Year College Students",
+    "awardOrStipend": "Paid (~$48/hr) + Travel + Housing Stipend",
+    "deadline": "Rolling (Opens late summer)",
+    "status": "Active",
+    "difficultyLevel": "Beginner Friendly",
+    "plainEnglishSummary": "A rotational summer internship where you try both Software Engineering (coding) AND Program Management (designing features and planning timelines). Great if you aren't sure which path you like yet.",
+    "whyFirstGenShouldApply": "Microsoft specifically designed Explore for underrepresented and first-generation freshmen to get their foot in the door before junior year.",
+    "eligibilityRequirements": [
+      "First or second-year undergraduate college student",
+      "Declared or intended major in Computer Science or related STEM field",
+      "Have completed at least one introductory programming course"
+    ],
+    "applicationChecklist": [
+      "Clean 1-page resume emphasizing problem solving and teamwork",
+      "Current college transcript (grades do not need to be perfect)"
+    ],
+    "tags": ["1st_semester", "2nd_semester", "freshman", "sophomore", "first_gen", "tech", "paid", "rotational"],
+    "applyUrl": "https://careers.microsoft.com/v2/global/en/students-and-graduates"
+  },
+  {
+    "id": "opp-ghc-scholarship",
+    "title": "Grace Hopper Celebration (GHC) Student Fellowship",
+    "type": "fellowship",
+    "category": "Conference Fellowship & Career Fair",
+    "provider": "AnitaB.org",
+    "logo": "https://anitab.org/wp-content/themes/anitab/assets/images/logo.svg",
+    "targetAudience": "2nd, 3rd & 4th Year College Students",
+    "awardOrStipend": "Full Conference Registration + Travel + Hotel (~$2,500 value)",
+    "deadline": "April–May (Annual)",
+    "status": "Active",
+    "difficultyLevel": "Accessible",
+    "plainEnglishSummary": "The world's largest gathering of women and underrepresented technologists. The career fair features hundreds of top companies (Google, Apple, Bloomberg, Meta) conducting on-site technical interviews and handing out internship and new-grad job offers on the spot.",
+    "whyFirstGenShouldApply": "For juniors and seniors, GHC is an express lane to skip online resume black holes. Over 50% of attendees walk away with multiple job interviews.",
+    "eligibilityRequirements": [
+      "Enrolled undergraduate or graduate student in computing or STEM",
+      "Demonstrated passion for diversity in tech",
+      "Active student during the conference dates"
+    ],
+    "applicationChecklist": [
+      "Updated technical resume",
+      "Short personal statement on how attending helps your community",
+      "One faculty or mentor recommendation"
+    ],
+    "tags": ["fellowship", "scholarship", "junior", "senior", "year_3", "year_4", "first_gen", "diversity", "tech"],
+    "applyUrl": "https://ghc.anitab.org/"
+  },
+  {
+    "id": "opp-new-grad-swe",
+    "title": "New Grad Software Engineer (Full-Time Rotational & Direct Hire)",
+    "type": "internship",
+    "category": "Senior Full-Time New Grad Role",
+    "provider": "Top Tech & High-Growth Companies",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
+    "targetAudience": "4th Year (Senior) College Students",
+    "awardOrStipend": "$115,000–$160,000 Base Salary + Equity + Signing Bonus",
+    "deadline": "August–November (Early fall for next summer start)",
+    "status": "Active",
+    "difficultyLevel": "Interview Ready",
+    "plainEnglishSummary": "Direct full-time software engineering roles specifically reserved for graduating seniors. Unlike standard engineer roles, these evaluate you on your learning velocity and fundamental problem-solving rather than 5 years of professional work experience.",
+    "whyFirstGenShouldApply": "These positions break the generational wealth barrier. Entering the industry with a competitive compensation package completely transforms your family's financial future.",
+    "eligibilityRequirements": [
+      "Graduating with a Bachelor's degree within the current academic year",
+      "Demonstrated ability to write clean, modular code",
+      "Solid understanding of algorithms, data structures, and system architecture"
+    ],
+    "applicationChecklist": [
+      "Polished technical resume highlighting internship or capstone impact",
+      "Targeted company list of 30+ applications submitted early in the fall",
+      "Reviewed offer evaluation criteria (role growth, mentorship, location, and benefits)"
+    ],
+    "tags": ["full_time", "senior", "year_4", "tech", "paid", "first_gen"],
+    "applyUrl": "https://careers.microsoft.com/v2/global/en/students-and-graduates"
+  },
+  {
+    "id": "opp-generation-google",
+    "title": "Generation Google Scholarship (First-Gen & Underrepresented)",
+    "type": "scholarship",
+    "category": "Tuition Grant",
+    "provider": "Google",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
+    "targetAudience": "Underrepresented & First-Gen College Students (All Years)",
+    "awardOrStipend": "$10,000 USD (or equivalent local award)",
+    "deadline": "December 15 (Annual)",
+    "status": "Open",
+    "difficultyLevel": "Accessible",
+    "plainEnglishSummary": "A scholarship awarded to students pursuing computer science degrees who excel in leadership and demonstrate a commitment to diversity, equity, and inclusion in technology.",
+    "whyFirstGenShouldApply": "First-generation students frequently win this! The committee cares deeply about your personal background and how you overcome adversity.",
+    "eligibilityRequirements": [
+      "Enrolled full-time in a university degree program",
+      "Pursuing Computer Science, Computer Engineering, or related technical field",
+      "Exemplify leadership and passion for supporting underrepresented communities"
+    ],
+    "applicationChecklist": [
+      "Resume highlighting leadership, community service, or peer mentoring",
+      "2 short essay responses on overcoming challenges and your vision for tech",
+      "Reference letter from a teacher, professor, or community leader"
+    ],
+    "tags": ["scholarship", "first_gen", "underrepresented", "financial_aid", "1st_semester", "2nd_semester", "junior", "senior", "year_3", "year_4"],
+    "applyUrl": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship"
+  },
+  {
+    "id": "opp-palantir-future",
+    "title": "Palantir Future Scholarship",
+    "type": "scholarship",
+    "category": "Scholarship & Mentorship",
+    "provider": "Palantir",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/1/13/Palantir_Technologies_logo.svg",
+    "targetAudience": "STEM Students from underrepresented backgrounds (All Years)",
+    "awardOrStipend": "$7,000 Grant + Dedicated 1-on-1 Palantir Engineer Mentor",
+    "deadline": "January 30 (Annual)",
+    "status": "Open",
+    "difficultyLevel": "Beginner Friendly",
+    "plainEnglishSummary": "Offers financial support plus a designated senior engineer mentor who coaches you throughout the semester on resume drafting, mock technical interviews, and navigating university.",
+    "whyFirstGenShouldApply": "The 1-on-1 mentorship is priceless for first-gen students who have no family in the tech industry.",
+    "eligibilityRequirements": [
+      "Undergraduate student in college",
+      "First-generation college student or from historically underrepresented backgrounds",
+      "Passion for building technology with positive social impact"
+    ],
+    "applicationChecklist": [
+      "One page resume",
+      "Short statement describing your journey and what mentorship would mean to you"
+    ],
+    "tags": ["scholarship", "first_gen", "mentorship", "financial_aid", "junior", "year_3"],
+    "applyUrl": "https://www.palantir.com/careers/students/scholarships/"
+  },
+  {
+    "id": "opp-outreachy",
+    "title": "Outreachy Open Source Paid Internship",
+    "type": "open_source",
+    "category": "Remote Paid Fellowship",
+    "provider": "Outreachy",
+    "logo": "https://www.outreachy.org/static/images/logo.png",
+    "targetAudience": "Beginners to intermediate facing systemic barriers",
+    "awardOrStipend": "$7,000 USD Total Stipend (100% Remote)",
+    "deadline": "February & August (Bi-annual cycles)",
+    "status": "Open",
+    "difficultyLevel": "Beginner Friendly",
+    "plainEnglishSummary": "A 3-month paid remote internship working with free and open-source software (Linux, Mozilla, Wikimedia, Python, etc.). You don't apply with a resume; you apply by making small beginner contributions during the contribution period!",
+    "whyFirstGenShouldApply": "No pedigree or elite college name required. If you follow instructions and communicate politely on GitHub, you stand an amazing chance.",
+    "eligibilityRequirements": [
+      "Experience systemic bias or underrepresentation in the tech industry",
+      "Available for 30-40 hours/week during internship period",
+      "Willing to learn Git and open source workflow"
+    ],
+    "applicationChecklist": [
+      "Initial eligibility questionnaire",
+      "Make 1 or 2 small beginner contributions (like fixing documentation or UI text) with mentor guidance"
+    ],
+    "tags": ["open_source", "first_gen", "remote", "paid", "beginner_friendly", "sophomore", "junior", "year_2", "year_3"],
+    "applyUrl": "https://www.outreachy.org/"
+  },
+  {
+    "id": "opp-mlh-hackathon",
+    "title": "Major League Hacking: First-Timer Hackathon Series",
+    "type": "hackathon",
+    "category": "Weekend Build Challenge",
+    "provider": "Major League Hacking (MLH)",
+    "logo": "https://static.mlh.io/brand-assets/logo/official/mlh-logo-color.svg",
+    "targetAudience": "All College Students (100% Free)",
+    "awardOrStipend": "Free Swag + Tech Gadget Prizes + Certificate of Completion",
+    "deadline": "Happening Every Weekend",
+    "status": "Active",
+    "difficultyLevel": "Absolute Beginner Friendly",
+    "plainEnglishSummary": "A friendly weekend event where hundreds of beginner students get together online or on campus to build a project from scratch with step-by-step beginner workshops and volunteer tech mentors.",
+    "whyFirstGenShouldApply": "Has a specific 'First Time Hacker' track where judges grade you on your growth and learning, not perfection.",
+    "eligibilityRequirements": [
+      "Any college student of any major or semester",
+      "Zero coding experience required (free workshops included!)"
+    ],
+    "applicationChecklist": [
+      "Instant 2-minute registration with college email",
+      "Join the event Discord to find a beginner-friendly team"
+    ],
+    "tags": ["hackathon", "beginner_friendly", "free", "project_building", "1st_semester", "freshman"],
+    "applyUrl": "https://mlh.io/seasons/2025/events"
+  },
+  {
+    "id": "opp-rewriting-the-code",
+    "title": "Rewriting the Code: First-Gen Tech Fellowship",
+    "type": "fellowship",
+    "category": "Career Community & Mentorship",
+    "provider": "Rewriting the Code",
+    "logo": "https://rewritingthecode.org/wp-content/themes/rtc/images/logo.png",
+    "targetAudience": "Underrepresented & First-Gen College Women / Non-Binary",
+    "awardOrStipend": "Free Lifetime Access + Career Fairs + Conference Stipends",
+    "deadline": "Rolling Admissions (Year-round)",
+    "status": "Active",
+    "difficultyLevel": "Accessible",
+    "plainEnglishSummary": "A thriving community of over 20,000 college students with specialized subgroups for first-generation students. They host virtual company visits, interview coaching, and early resume drops with tech recruiters.",
+    "whyFirstGenShouldApply": "Connects you with hundreds of peers who share the same struggles, eliminating the lonely feeling of college.",
+    "eligibilityRequirements": [
+      "Undergraduate student in college studying tech or computing",
+      "Interested in career mentorship and professional growth"
+    ],
+    "applicationChecklist": [
+      "Brief online profile application",
+      "State your college and graduation year"
+    ],
+    "tags": ["fellowship", "first_gen", "mentorship", "diversity", "community", "sophomore", "junior", "senior", "year_2", "year_3", "year_4"],
+    "applyUrl": "https://rewritingthecode.org/"
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "term-git",
+    "term": "Git & GitHub",
+    "category": "Tech & Coding",
+    "jargonDefinition": "A distributed version control system and cloud repository hosting platform for source code management.",
+    "plainEnglish": "Think of it as 'Google Docs' with an unlimited undo button for your code. It keeps a history of every change you make so you never lose your work, and lets you show future employers the projects you built.",
+    "whyItMatters": "Companies don't expect 1st year students to know complex algorithms, but knowing how to upload your code to GitHub instantly sets you apart.",
+    "beginnerAction": "Create a free account at github.com and upload one tiny homework assignment or HTML file."
+  },
+  {
+    "id": "term-hackathon",
+    "term": "Hackathon",
+    "category": "College & Events",
+    "jargonDefinition": "An intensive collaborative software development competition spanning 24 to 48 hours.",
+    "plainEnglish": "NOT hacking into government computers! It's a fun weekend festival where students form teams to build creative beginner projects, eat free pizza, collect free stickers/t-shirts, and meet tech companies who are hiring.",
+    "whyItMatters": "You do NOT need to be an expert to attend. Beginner hackathons have mentors whose whole job is to help you when you get stuck.",
+    "beginnerAction": "Join a student hackathon as a spectator or team member in your 1st year just to see how teams brainstorm."
+  },
+  {
+    "id": "term-open-source",
+    "term": "Open Source",
+    "category": "Tech & Coding",
+    "jargonDefinition": "Source code that is made publicly available for inspection, modification, and enhancement by any user.",
+    "plainEnglish": "Software where the recipe is completely public. Anyone in the world can inspect the code and help fix typos, translate languages, or add buttons.",
+    "whyItMatters": "Contributing to open source proves to recruiters that you can collaborate on real software with strangers across the globe.",
+    "beginnerAction": "Look for beginner issues labeled 'good first issue' or 'documentation' on GitHub."
+  },
+  {
+    "id": "term-pr",
+    "term": "Pull Request (PR)",
+    "category": "Tech & Coding",
+    "jargonDefinition": "A proposed set of changes submitted to a repository for code review before merging into the main branch.",
+    "plainEnglish": "Politely knocking on the project creator's door and saying: 'Hey, I fixed this small bug or improved this page, here is my suggestion! Would you like to merge it in?'",
+    "whyItMatters": "This is how all professional software engineering teams work every single day.",
+    "beginnerAction": "Follow a 5-minute GitHub tutorial to make your very first PR on a practice repo."
+  },
+  {
+    "id": "term-office-hours",
+    "term": "Office Hours",
+    "category": "College Academics",
+    "jargonDefinition": "Designated consultation periods held by university faculty for student academic inquiries.",
+    "plainEnglish": "Free, dedicated weekly hours where your professor or teaching assistant sits in their office with their door open, waiting for students to drop in and ask questions.",
+    "whyItMatters": "Many first-gen students feel like visiting office hours means admitting failure or bothering the professor. In reality, professors love students who show curiosity, and it's the #1 way to get recommendation letters!",
+    "beginnerAction": "Go once this semester just to say: 'Hi Professor, I really enjoyed this lecture topic and wanted to introduce myself.'"
+  },
+  {
+    "id": "term-cold-outreach",
+    "term": "Cold Outreach / Networking",
+    "category": "Career & Internships",
+    "jargonDefinition": "Unsolicited communication to industry professionals via professional networks to initiate informational interviews.",
+    "plainEnglish": "Sending a polite 3-sentence message to someone working at a company you admire (or a senior from your college) asking for 10 minutes of their advice.",
+    "whyItMatters": "Over 70% of jobs are filled through referrals and connections rather than randomly clicking 'Apply' on job boards.",
+    "beginnerAction": "Book a 15-minute coffee chat with a first-gen mentor or send a friendly 3-sentence LinkedIn note to an alum from your university."
+  },
+  {
+    "id": "term-referral",
+    "term": "Job Referral",
+    "category": "Career & Internships",
+    "jargonDefinition": "An internal endorsement by an employee on behalf of a job candidate in the company applicant tracking system.",
+    "plainEnglish": "When an employee at a company tells their HR team: 'Hey, look at this student's resume before the general pile.' It gets your resume seen by a human recruiter.",
+    "whyItMatters": "Referrals double or triple your interview chances, especially if you have no famous family connections.",
+    "beginnerAction": "Connect with seniors and alumni on LinkedIn 3-6 months before you plan to apply for internships."
+  },
+  {
+    "id": "term-leetcode-dsa",
+    "term": "DSA & LeetCode",
+    "category": "Tech & Coding",
+    "jargonDefinition": "Data Structures & Algorithms problem solving on competitive programming platforms.",
+    "plainEnglish": "Brain-teaser coding puzzles (like sorting lists or finding fastest paths) often used in tech interviews.",
+    "whyItMatters": "While important later in year 2 or 3, many first-gen students burn out trying to solve these before they even know how to write simple programs.",
+    "beginnerAction": "IGNORE hard LeetCode in semester 1. First build 2 fun small projects that make you love coding."
+  },
+  {
+    "id": "term-imposter-syndrome",
+    "term": "Imposter Syndrome",
+    "category": "Mindset & Wellness",
+    "jargonDefinition": "A psychological pattern in which an individual doubts their skills, talents, or accomplishments.",
+    "plainEnglish": "That nagging voice in your head telling you: 'Everyone else here knows what they're doing and belongs here, except me. I just got lucky and will be found out.'",
+    "whyItMatters": "Almost 90% of first-generation students feel this. The truth is: those other students just had relatives who coached them beforehand.",
+    "beginnerAction": "Remember: You earned your seat in college through sheer grit. Not knowing the unwritten rules is not a lack of talent."
+  },
+  {
+    "id": "term-tech-stack",
+    "term": "Tech Stack",
+    "category": "Tech & Coding",
+    "jargonDefinition": "The combination of programming languages, frameworks, libraries, and tools used to build an application.",
+    "plainEnglish": "The toolkit used to build an app. E.g. HTML/CSS is the bricks, JavaScript is the electricity, Node.js is the plumbing behind the wall, and MongoDB is the storage closet.",
+    "whyItMatters": "Job descriptions list 10 tools, but you only need to master one solid starter stack (like MERN or Python/Django).",
+    "beginnerAction": "Stick to one language for at least 3 months before jumping to the next shiny framework."
+  },
+  {
+    "id": "term-ta",
+    "term": "TA (Teaching Assistant)",
+    "category": "College Academics",
+    "jargonDefinition": "An undergraduate or graduate student employed to assist faculty with grading and student tutoring.",
+    "plainEnglish": "A student who took this exact course a year or two ago and received an 'A'. They run lab sessions and help answer homework questions.",
+    "whyItMatters": "TAs are much less intimidating than professors and remember exactly what confused them when they were in your shoes.",
+    "beginnerAction": "Ask your TA questions during lab hours; they are literally paid to help you debug!"
+  },
+  {
+    "id": "term-exploratory-internship",
+    "term": "Exploratory / Freshman Internships",
+    "category": "Career & Internships",
+    "jargonDefinition": "Early-identification diversity and underrepresented pipeline internship programs tailored to 1st and 2nd year students.",
+    "plainEnglish": "Special paid summer internships (like Google STEP, Microsoft Explore, Meta University) designed specifically for college freshmen and sophomores who have little to no prior coding experience.",
+    "whyItMatters": "These programs hire based on passion, curiosity, and learning potential rather than years of experience.",
+    "beginnerAction": "Applications open in August/September of your freshman year. Keep your resume ready by early fall."
+  }
+]

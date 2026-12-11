@@ -1,0 +1,56 @@
+[
+  {
+    "id": "q-1",
+    "question": "Everyone in my CS101 class seems to already know how to code and use GitHub. Am I too late starting as an absolute beginner?",
+    "askedBy": "Elena R. (1st Semester CS)",
+    "category": "Mindset & Imposter Syndrome",
+    "upvotes": 142,
+    "createdAt": "2 days ago",
+    "answers": [
+      {
+        "id": "ans-1",
+        "author": "Arjun Mehta (Software Engineer @ Stripe, First-Gen Alum)",
+        "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+        "isVerifiedMentor": true,
+        "content": "You are 100% NOT too late! What you are seeing is an illusion: a loud minority of students who had high school computer camps or tech-savvy parents love raising their hands and showing off in the first 4 weeks. By week 8, everyone hits the exact same learning wall when actual theoretical concepts arrive. Consistency and willingness to ask questions beat pre-college head starts every single time.",
+        "upvotes": 128
+      }
+    ]
+  },
+  {
+    "id": "q-2",
+    "question": "Which skills should I actually learn alongside my degree during my first year? Everyone gives conflicting advice.",
+    "askedBy": "Kiran P. (1st Semester IT)",
+    "category": "Skills & Priorities",
+    "upvotes": 98,
+    "createdAt": "4 days ago",
+    "answers": [
+      {
+        "id": "ans-2",
+        "author": "Rohan Kulkarni (Frontend Developer @ Shopify, First-Gen Alum)",
+        "authorAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+        "isVerifiedMentor": true,
+        "content": "Here is the honest truth seniors wish someone told them:\n1. Learn ONE language deeply (Python or JavaScript) — do not jump around.\n2. Learn Git basics (how to commit code and push it to GitHub).\n3. Build ONE small project that has buttons and inputs rather than just console prints.\nIgnore Docker, Kubernetes, AWS cloud architectures, and hard LeetCode problems until at least year 2. Master the basics first!",
+        "upvotes": 85
+      }
+    ]
+  },
+  {
+    "id": "q-3",
+    "question": "I feel awkward going to professor office hours. What do I even say if I don't know what I don't know?",
+    "askedBy": "Jaylen W. (2nd Semester Engineering)",
+    "category": "College Navigation",
+    "upvotes": 76,
+    "createdAt": "1 week ago",
+    "answers": [
+      {
+        "id": "ans-3",
+        "author": "Ananya Sharma (Senior @ Texas A&M, Google APM)",
+        "authorAvatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+        "isVerifiedMentor": true,
+        "content": "Use this magic sentence: 'Professor, I was working through homework problem #3 and my logic seems to fail at this step. Could you walk me through the mental model of how you approach this?' Professors love hearing that because it shows you tried rather than asking them to do it for you. Also, you can bring a classmate with you for moral support!",
+        "upvotes": 69
+      }
+    ]
+  }
+]

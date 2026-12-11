@@ -1,0 +1,1105 @@
+{
+  "currentUserId": null,
+  "users": [
+    {
+      "id": "user-alex-y1",
+      "email": "alex@firstgen.edu",
+      "password": "password123",
+      "name": "Alex Rivera",
+      "avatar": "A",
+      "roleTag": "Semester 1 (Freshman / 1st Year)",
+      "profile": {
+        "id": "user-alex-y1",
+        "name": "Alex Rivera",
+        "email": "alex@firstgen.edu",
+        "isFirstGen": true,
+        "degree": "Computer Science (B.S.)",
+        "semester": "Semester 1 (Freshman / 1st Year)",
+        "careerChoiceStatus": "no_idea",
+        "targetCareer": "Exploring Tech Careers",
+        "skillLevel": "absolute_beginner",
+        "interests": [
+          "Web Development",
+          "Building Projects",
+          "Open Source"
+        ],
+        "currentSkills": [
+          "None yet"
+        ],
+        "goals": [
+          "Build my first real project and put it on GitHub",
+          "Learn Git & GitHub without fear of breaking anything"
+        ],
+        "challenges": [
+          "First in family to attend college",
+          "Feeling imposter syndrome compared to classmates who coded in high school"
+        ],
+        "completedTasks": [
+          "task-vscode"
+        ],
+        "bookmarkedOpportunities": [
+          "opp-google-step",
+          "opp-generation-google"
+        ],
+        "savedMentors": [
+          "mentor-arjun"
+        ],
+        "bookedSessions": [
+          {
+            "id": "book-1796011724064",
+            "mentorId": "mentor-rohan",
+            "mentorName": "Rohan Kulkarni",
+            "studentId": "user-alex-y1",
+            "studentName": "Alex Rivera (Semester 1 (Freshman / 1st Year))",
+            "studentEmail": "alex@firstgen.edu",
+            "type": "15-min Coffee Chat",
+            "date": "This Thursday at 4:00 PM EST",
+            "topic": "How do I approach a professor for help without feeling awkward?",
+            "status": "Confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-marcus-y2",
+      "email": "marcus@firstgen.edu",
+      "password": "password123",
+      "name": "Marcus Chen",
+      "avatar": "M",
+      "roleTag": "Semester 3 (Sophomore / 2nd Year)",
+      "profile": {
+        "id": "user-marcus-y2",
+        "name": "Marcus Chen",
+        "email": "marcus@firstgen.edu",
+        "isFirstGen": true,
+        "degree": "Software Engineering",
+        "semester": "Semester 3 (Sophomore / 2nd Year)",
+        "careerChoiceStatus": "know",
+        "targetCareer": "Frontend & Full-Stack Engineering",
+        "skillLevel": "beginner",
+        "interests": [
+          "Web Development",
+          "Open Source Software"
+        ],
+        "currentSkills": [
+          "HTML/CSS",
+          "Basic JavaScript",
+          "Git"
+        ],
+        "goals": [
+          "Build a full-stack CRUD application (React + Node.js API)",
+          "Make my first open source contribution on GitHub",
+          "win my first hackathon"
+        ],
+        "challenges": [
+          "Financial pressure / need to balance study with paid work",
+          "No family members in tech or corporate careers"
+        ],
+        "completedTasks": [
+          "task-vscode",
+          "task-terminal",
+          "task-github-account",
+          "task-portfolio-site"
+        ],
+        "bookmarkedOpportunities": [
+          "opp-microsoft-explore",
+          "opp-outreachy"
+        ],
+        "savedMentors": [
+          "mentor-rohan"
+        ],
+        "bookedSessions": [
+          {
+            "id": "book-1796011193633",
+            "mentorId": "mentor-arjun",
+            "mentorName": "Arjun Mehta",
+            "studentId": "user-marcus-y2",
+            "studentName": "Marcus Chen (Semester 3 (Sophomore / 2nd Year))",
+            "studentEmail": "marcus@firstgen.edu",
+            "type": "15-min Coffee Chat",
+            "date": "This Thursday at 4:00 PM EST",
+            "topic": "How did you balance coursework with learning practical coding skills?",
+            "status": "Confirmed"
+          }
+        ],
+        "customGoalPlans": {
+          "win my first hackathon": {
+            "summary": "Build winning hackathon skills by mastering React components, finding beginner-friendly events, and building a polished web app.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "phase": "Do First",
+                "title": "Learn React Basics to build dynamic user interfaces quickly",
+                "detail": "Since you know basic JavaScript and HTML/CSS, learn React to build interactive UI components quickly, which is essential for hackathons.",
+                "timeEstimate": "2 weeks",
+                "linkedTaskId": "task-learn-react",
+                "actionTab": "roadmaps",
+                "actionLabel": "Explore React Task"
+              },
+              {
+                "stepNumber": 2,
+                "phase": "Do Second",
+                "title": "Find and register for a beginner-friendly student hackathon",
+                "detail": "Search for virtual or local beginner hackathons that provide starter kits and mentorship so you don't have to code alone.",
+                "timeEstimate": "1 hour",
+                "linkedTaskId": "custom-3dcf4f15e5-step-2",
+                "actionTab": "opportunities",
+                "actionLabel": "Browse Hackathons"
+              },
+              {
+                "stepNumber": 3,
+                "phase": "Do Third",
+                "title": "Build a simple full-stack app to use as your hackathon template",
+                "detail": "Practice building a lightweight Node.js and MongoDB app ahead of time so you can reuse the boilerplate code during the timed event.",
+                "timeEstimate": "1 week",
+                "linkedTaskId": "task-build-crud-app",
+                "actionTab": "roadmaps",
+                "actionLabel": "View Full-Stack Task"
+              },
+              {
+                "stepNumber": 4,
+                "phase": "Then Finish",
+                "title": "Connect with an alumni mentor who has won hackathons before",
+                "detail": "Reach out to a first-gen alumni mentor to get insider tips on pitching your project to judges and managing time during a 24-hour sprint.",
+                "timeEstimate": "30 mins",
+                "linkedTaskId": "custom-3dcf4f15e5-step-4",
+                "actionTab": "mentors",
+                "actionLabel": "Find a Mentor"
+              }
+            ],
+            "isAiGenerated": true,
+            "provider": "gemini",
+            "generatedAt": "2026-12-01T09:44:02.921Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "user-ananya-y3",
+      "email": "ananya@firstgen.edu",
+      "password": "password123",
+      "name": "Ananya Sharma",
+      "avatar": "A",
+      "roleTag": "Junior (3rd Year)",
+      "profile": {
+        "id": "user-ananya-y3",
+        "name": "Ananya Sharma",
+        "email": "ananya@firstgen.edu",
+        "isFirstGen": true,
+        "degree": "Data Science & Analytics",
+        "semester": "Junior (3rd Year)",
+        "careerChoiceStatus": "know",
+        "targetCareer": "Software Engineering (SWE)",
+        "skillLevel": "intermediate",
+        "interests": [
+          "Web Development",
+          "AI & Machine Learning",
+          "Cloud & Infrastructure"
+        ],
+        "currentSkills": [
+          "React",
+          "Node.js",
+          "Python",
+          "Git/GitHub",
+          "SQL"
+        ],
+        "goals": [
+          "Land a paid summer Software Engineering (SWE) internship",
+          "Master technical coding interview patterns (NeetCode 150 / LeetCode)",
+          "Build a complex full-stack capstone project with real users"
+        ],
+        "challenges": [
+          "Feeling imposter syndrome during technical coding interviews",
+          "No family connections for job referrals"
+        ],
+        "completedTasks": [
+          "task-vscode",
+          "task-terminal",
+          "task-github-account",
+          "task-portfolio-site",
+          "task-micro-project",
+          "task-learn-react",
+          "task-build-crud-app",
+          "task-build-resume-y2",
+          "task-pick-specialization",
+          "task-capstone-project",
+          "task-mock-interviews",
+          "task-dsa-basics",
+          "task-alumni-outreach"
+        ],
+        "bookmarkedOpportunities": [
+          "opp-swe-summer-intern",
+          "opp-ghc-scholarship",
+          "opp-palantir-future"
+        ],
+        "savedMentors": [
+          "mentor-arjun"
+        ],
+        "bookedSessions": [
+          {
+            "id": "book-1796011252787",
+            "mentorId": "mentor-ananya",
+            "mentorName": "Ananya Sharma",
+            "studentId": "user-ananya-y3",
+            "studentName": "Ananya Sharma (Junior (3rd Year))",
+            "studentEmail": "ananya@firstgen.edu",
+            "type": "Async Q&A Advice",
+            "date": "This Thursday at 4:00 PM EST",
+            "topic": "What should I put on my resume when I have zero prior tech experience?",
+            "status": "Confirmed"
+          },
+          {
+            "id": "book-1796010566650",
+            "mentorId": "mentor-arjun",
+            "mentorName": "Arjun Mehta",
+            "type": "15-min Coffee Chat",
+            "date": "This Thursday at 4:00 PM EST",
+            "topic": "How did you balance coursework with learning practical coding skills?",
+            "status": "Confirmed"
+          },
+          {
+            "id": "book-1795440813676",
+            "mentorId": "mentor-maya",
+            "mentorName": "Maya Patel",
+            "type": "Resume Review",
+            "date": "This Thursday at 4:00 PM EST",
+            "topic": "What should I put on my resume when I have zero prior tech experience?",
+            "status": "Confirmed"
+          },
+          {
+            "id": "book-junior-1",
+            "mentorId": "mentor-arjun",
+            "mentorName": "Arjun Mehta",
+            "type": "15-min Coffee Chat",
+            "date": "Tomorrow at 4:30 PM EST",
+            "status": "Confirmed",
+            "topic": "Junior technical interview prep & resume critique for SWE internships"
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-diego-y4",
+      "email": "diego@firstgen.edu",
+      "password": "password123",
+      "name": "Diego Rodriguez",
+      "avatar": "D",
+      "roleTag": "Senior (4th Year)",
+      "profile": {
+        "id": "user-diego-y4",
+        "name": "Diego Rodriguez",
+        "email": "diego@firstgen.edu",
+        "isFirstGen": true,
+        "degree": "Computer Science (B.S.)",
+        "semester": "Senior (4th Year)",
+        "careerChoiceStatus": "know",
+        "targetCareer": "Full-Time Software Engineer",
+        "skillLevel": "intermediate",
+        "interests": [
+          "Cloud & Infrastructure",
+          "System Design",
+          "Web Development"
+        ],
+        "currentSkills": [
+          "React",
+          "Node.js",
+          "TypeScript",
+          "Docker",
+          "AWS"
+        ],
+        "goals": [
+          "Learn how to negotiate salary & signing bonus confidently",
+          "Master system design and production software engineering"
+        ],
+        "challenges": [
+          "Navigating full-time job offers and salary negotiation without mentor guidance"
+        ],
+        "completedTasks": [
+          "task-vscode",
+          "task-terminal",
+          "task-github-account",
+          "task-portfolio-site",
+          "task-micro-project",
+          "task-learn-react",
+          "task-build-crud-app",
+          "task-build-resume-y2",
+          "task-apply-exploratory",
+          "task-pick-specialization",
+          "task-capstone-project",
+          "task-dsa-basics",
+          "task-alumni-outreach"
+        ],
+        "bookmarkedOpportunities": [
+          "opp-new-grad-swe",
+          "opp-swe-summer-intern"
+        ],
+        "savedMentors": [
+          "mentor-ananya"
+        ],
+        "bookedSessions": [
+          {
+            "id": "book-1796012103135",
+            "mentorId": "mentor-maya",
+            "mentorName": "Maya Patel",
+            "studentId": "user-diego-y4",
+            "studentName": "Diego Rodriguez (Senior (4th Year))",
+            "studentEmail": "diego@firstgen.edu",
+            "type": "Resume Review",
+            "date": "This Thursday at 4:00 PM EST",
+            "topic": "What should I put on my resume when I have zero prior tech experience?",
+            "status": "Answered",
+            "mentorReply": ".....",
+            "repliedAt": "Just now",
+            "repliedBy": "Maya Patel",
+            "repliedByRole": "Cloud Solutions Associate @ Microsoft"
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-1795441086157",
+      "name": "Jordan",
+      "email": "jordan@college.edu.in",
+      "password": "123456",
+      "avatar": "J",
+      "roleTag": "Junior (3rd Year)",
+      "profile": {
+        "id": "user-1795441086157",
+        "name": "Jordan",
+        "email": "jordan@college.edu.in",
+        "isFirstGen": true,
+        "degree": "Computer Science (B.S.)",
+        "semester": "Junior (3rd Year)",
+        "careerChoiceStatus": "exploring",
+        "targetCareer": "Software Engineering / Tech",
+        "skillLevel": "beginner",
+        "interests": [
+          "Web Development"
+        ],
+        "currentSkills": [
+          "Python Basics"
+        ],
+        "goals": [
+          "Build my first real project and put it on GitHub",
+          "Practice live mock technical interviews to conquer nerves"
+        ],
+        "challenges": [
+          "First in family to attend college"
+        ],
+        "completedTasks": [],
+        "bookmarkedOpportunities": [],
+        "savedMentors": [],
+        "bookedSessions": []
+      }
+    },
+    {
+      "id": "user-mentor-arjun",
+      "email": "arjun.mentor@firstgen.edu",
+      "password": "password123",
+      "name": "Arjun Mehta",
+      "avatar": "A",
+      "roleTag": "Verified Mentor",
+      "profile": {
+        "id": "user-mentor-arjun",
+        "mentorId": "mentor-arjun",
+        "name": "Arjun Mehta",
+        "email": "arjun.mentor@firstgen.edu",
+        "role": "mentor",
+        "isFirstGen": true,
+        "jobRole": "Software Engineer @ Stripe",
+        "almaMater": "UC Berkeley '23 (First-Generation College Graduate)",
+        "degree": "Computer Science (Switched from Undecided)",
+        "semester": "Mentor",
+        "specialties": [
+          "Imposter Syndrome",
+          "Freshman Resume Building",
+          "Breaking into Web Dev",
+          "Office Hours Etiquette"
+        ],
+        "bio": "I was the very first person in my family to attend university. My freshman year, I didn't know what a 'terminal' was and failed my first programming midterm. I figured out how to study, built simple web apps, and eventually landed internships. You don't need family connections to succeed in tech — I will teach you the unspoken rules.",
+        "availableFor": [
+          "15-min Coffee Chat",
+          "Resume Review",
+          "Async Q&A"
+        ],
+        "calendly": "https://calendly.com/sample-firstgen/15min",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "completedTasks": [],
+        "bookmarkedOpportunities": [],
+        "savedMentors": [],
+        "bookedSessions": [
+          {
+            "id": "book-1796011193633",
+            "mentorId": "mentor-arjun",
+            "mentorName": "Arjun Mehta",
+            "studentId": "user-marcus-y2",
+            "studentName": "Marcus Chen (Semester 3 (Sophomore / 2nd Year))",
+            "studentEmail": "marcus@firstgen.edu",
+            "type": "15-min Coffee Chat",
+            "date": "This Thursday at 4:00 PM EST",
+            "topic": "How did you balance coursework with learning practical coding skills?",
+            "status": "Confirmed"
+          },
+          {
+            "id": "book-junior-1",
+            "studentId": "user-ananya-y3",
+            "studentName": "Ananya Sharma (Junior (3rd Year))",
+            "mentorId": "mentor-arjun",
+            "mentorName": "Arjun Mehta",
+            "type": "15-min Coffee Chat",
+            "date": "Tomorrow at 4:30 PM EST",
+            "status": "Confirmed",
+            "topic": "Junior technical interview prep & resume critique for SWE internships"
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-mentor-ananya",
+      "email": "ananya.mentor@firstgen.edu",
+      "password": "password123",
+      "name": "Ananya Sharma",
+      "avatar": "A",
+      "roleTag": "Verified Mentor",
+      "profile": {
+        "id": "user-mentor-ananya",
+        "mentorId": "mentor-ananya",
+        "name": "Ananya Sharma",
+        "email": "ananya.mentor@firstgen.edu",
+        "role": "mentor",
+        "isFirstGen": true,
+        "jobRole": "Senior Student & Incoming APM @ Google",
+        "almaMater": "Texas A&M University '25 (First-Gen Student)",
+        "degree": "Information Systems & Computer Science",
+        "semester": "Mentor",
+        "specialties": [
+          "Non-Traditional Paths",
+          "Talking to Professors",
+          "Hackathon Survival for Newbies",
+          "Scholarship Essays"
+        ],
+        "bio": "Growing up in a working-class household, my parents had no idea what 'product management' or 'software internships' meant. I spent my freshman year feeling awkward talking to professors. Once I learned how to ask for help without shame, everything opened up. Let's make sure you don't waste 2 semesters guessing.",
+        "availableFor": [
+          "15-min Coffee Chat",
+          "Scholarship Essay Feedback",
+          "Async Q&A"
+        ],
+        "calendly": "https://calendly.com/sample-firstgen/15min",
+        "languages": [
+          "English",
+          "Hindi"
+        ],
+        "completedTasks": [],
+        "bookmarkedOpportunities": [],
+        "savedMentors": [],
+        "bookedSessions": [
+          {
+            "id": "book-1796011252787",
+            "mentorId": "mentor-ananya",
+            "mentorName": "Ananya Sharma",
+            "studentId": "user-ananya-y3",
+            "studentName": "Ananya Sharma (Junior (3rd Year))",
+            "studentEmail": "ananya@firstgen.edu",
+            "type": "Async Q&A Advice",
+            "date": "This Thursday at 4:00 PM EST",
+            "topic": "What should I put on my resume when I have zero prior tech experience?",
+            "status": "Confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-mentor-rohan",
+      "email": "rohan.mentor@firstgen.edu",
+      "password": "password123",
+      "name": "Rohan Kulkarni",
+      "avatar": "R",
+      "roleTag": "Verified Mentor",
+      "profile": {
+        "id": "user-mentor-rohan",
+        "mentorId": "mentor-rohan",
+        "name": "Rohan Kulkarni",
+        "email": "rohan.mentor@firstgen.edu",
+        "role": "mentor",
+        "isFirstGen": true,
+        "jobRole": "Frontend Developer @ Shopify",
+        "almaMater": "Florida International Univ '22 (First-Gen Graduate)",
+        "degree": "Computer Science (Commuter Student)",
+        "semester": "Mentor",
+        "specialties": [
+          "Balancing Work & College",
+          "GitHub Demystified",
+          "First React Project",
+          "Cold Outreach That Works"
+        ],
+        "bio": "I commuted from home to save money and worked 25 hours a week at a retail store during my degree. If you have limited time and financial pressure, I can show you how to maximize 5 hours a week on high-leverage skills rather than wasting time on things that don't matter.",
+        "availableFor": [
+          "15-min Coffee Chat",
+          "Portfolio Review",
+          "Async Q&A"
+        ],
+        "calendly": "https://calendly.com/sample-firstgen/15min",
+        "languages": [
+          "English",
+          "Marathi"
+        ],
+        "completedTasks": [],
+        "bookmarkedOpportunities": [],
+        "savedMentors": [],
+        "bookedSessions": [
+          {
+            "id": "book-1796011724064",
+            "mentorId": "mentor-rohan",
+            "mentorName": "Rohan Kulkarni",
+            "studentId": "user-alex-y1",
+            "studentName": "Alex Rivera (Semester 1 (Freshman / 1st Year))",
+            "studentEmail": "alex@firstgen.edu",
+            "type": "15-min Coffee Chat",
+            "date": "This Thursday at 4:00 PM EST",
+            "topic": "How do I approach a professor for help without feeling awkward?",
+            "status": "Confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-mentor-maya",
+      "email": "maya@firstgen.edu",
+      "password": "password123",
+      "name": "Maya Patel",
+      "avatar": "M",
+      "roleTag": "Verified Mentor",
+      "profile": {
+        "id": "user-mentor-maya",
+        "mentorId": "mentor-maya",
+        "name": "Maya Patel",
+        "email": "maya@firstgen.edu",
+        "role": "mentor",
+        "isFirstGen": true,
+        "jobRole": "Cloud Solutions Associate @ Microsoft",
+        "almaMater": "Rutgers University '24 (First-Gen Student)",
+        "degree": "Electrical & Computer Engineering",
+        "semester": "Mentor",
+        "specialties": [
+          "Zero Prior Coding",
+          "Scholarship Hunting",
+          "Demystifying Tech Jargon",
+          "Building Confidence"
+        ],
+        "bio": "I started college with zero coding experience and thought everyone else was a genius child prodigy. Turned out most were just bluffing! I won 2 diversity scholarships that paid for my final two years of tuition. Happy to review your scholarship essays or help you plan your freshman semester.",
+        "availableFor": [
+          "15-min Coffee Chat",
+          "Scholarship Review",
+          "Async Q&A"
+        ],
+        "calendly": "https://calendly.com/sample-firstgen/15min",
+        "languages": [
+          "English",
+          "Gujarati"
+        ],
+        "completedTasks": [],
+        "bookmarkedOpportunities": [],
+        "savedMentors": [],
+        "bookedSessions": [
+          {
+            "id": "book-1796012103135",
+            "mentorId": "mentor-maya",
+            "mentorName": "Maya Patel",
+            "studentId": "user-diego-y4",
+            "studentName": "Diego Rodriguez (Senior (4th Year))",
+            "studentEmail": "diego@firstgen.edu",
+            "type": "Resume Review",
+            "date": "This Thursday at 4:00 PM EST",
+            "topic": "What should I put on my resume when I have zero prior tech experience?",
+            "status": "Answered",
+            "mentorReply": ".....",
+            "repliedAt": "Just now",
+            "repliedBy": "Maya Patel",
+            "repliedByRole": "Cloud Solutions Associate @ Microsoft"
+          },
+          {
+            "id": "book-1795440813676",
+            "studentName": "Ananya Sharma (Junior)",
+            "mentorId": "mentor-maya",
+            "mentorName": "Maya Patel",
+            "type": "Resume Review",
+            "date": "This Thursday at 4:00 PM EST",
+            "topic": "What should I put on my resume when I have zero prior tech experience?",
+            "status": "Confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-1796116610472",
+      "name": "Aadi",
+      "email": "aadi@gmail.com",
+      "password": "123456",
+      "avatar": "A",
+      "roleTag": "Junior (3rd Year)",
+      "profile": {
+        "id": "user-1796116610472",
+        "name": "Aadi",
+        "email": "aadi@gmail.com",
+        "role": "student",
+        "isFirstGen": true,
+        "degree": "Computer Science (B.S.)",
+        "semester": "Junior (3rd Year)",
+        "careerChoiceStatus": "exploring",
+        "targetCareer": "Software Engineering / Tech",
+        "skillLevel": "beginner",
+        "interests": [
+          "Web Development"
+        ],
+        "currentSkills": [
+          "Python Basics"
+        ],
+        "goals": [
+          "Practice live mock technical interviews to conquer nerves",
+          "Score full marks in my Algorithm design and Implementation exam"
+        ],
+        "challenges": [
+          "First in family to attend college",
+          "Confused by college terminology and tech acronyms"
+        ],
+        "completedTasks": [
+          "task-dsa-basics",
+          "custom-c59e7c189c-step-2",
+          "task-office-hours",
+          "custom-c59e7c189c-step-4"
+        ],
+        "bookmarkedOpportunities": [],
+        "savedMentors": [],
+        "bookedSessions": [],
+        "customGoalPlans": {
+          "Score full marks in my Algorithm design and Implementation exam": {
+            "summary": "Master core algorithm patterns and practice explaining them aloud to ace your exam.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "phase": "Do First",
+                "title": "Master Core Data Structures and Algorithm Patterns",
+                "detail": "Focus on high-yield patterns like two pointers, sliding windows, and basic recursion using your Python basics, skipping heavy LeetCode grinding.",
+                "timeEstimate": "3-4 hours per week",
+                "linkedTaskId": "task-dsa-basics",
+                "actionTab": "roadmaps",
+                "actionLabel": "View DSA Checklist"
+              },
+              {
+                "stepNumber": 2,
+                "phase": "Do Second",
+                "title": "Translate Exam Terminology into Plain English",
+                "detail": "Clarify complex academic terms like 'big-O notation' or 'dynamic programming' by writing out simple definitions and checking the glossary.",
+                "timeEstimate": "1 hour",
+                "linkedTaskId": "custom-c59e7c189c-step-2",
+                "actionTab": "glossary",
+                "actionLabel": "Open Glossary"
+              },
+              {
+                "stepNumber": 3,
+                "phase": "Do Third",
+                "title": "Visit Professor Office Hours to Clear Doubts",
+                "detail": "Bring past homework problems or tricky algorithm concepts to your professor's office hours to ask targeted questions before the exam.",
+                "timeEstimate": "30 mins",
+                "linkedTaskId": "task-office-hours",
+                "actionTab": "outreach",
+                "actionLabel": "Review Office Hours"
+              },
+              {
+                "stepNumber": 4,
+                "phase": "Then Finish",
+                "title": "Practice Solving Problems Without Looking at Solutions",
+                "detail": "Simulate exam conditions by writing algorithm logic out on paper or a blank text editor to test your recall and coding syntax.",
+                "timeEstimate": "2 hours",
+                "linkedTaskId": "custom-c59e7c189c-step-4",
+                "actionTab": "community",
+                "actionLabel": "Ask Study Peers"
+              }
+            ],
+            "isAiGenerated": true,
+            "provider": "gemini",
+            "generatedAt": "2026-12-01T09:35:37.358Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "user-1796201603674",
+      "name": "Div",
+      "email": "divyansh@gmail.com",
+      "password": "12345678",
+      "avatar": "D",
+      "roleTag": "Semester 1 (Freshman / 1st Year)",
+      "profile": {
+        "id": "user-1796201603674",
+        "name": "Div",
+        "email": "divyansh@gmail.com",
+        "role": "student",
+        "isFirstGen": true,
+        "degree": "Computer Science (B.S.)",
+        "semester": "Semester 1 (Freshman / 1st Year)",
+        "careerChoiceStatus": "exploring",
+        "targetCareer": "Software Engineering / Tech",
+        "skillLevel": "beginner",
+        "interests": [
+          "Web Development"
+        ],
+        "currentSkills": [
+          "Python Basics"
+        ],
+        "goals": [
+          "Build my first real project and put it on GitHub"
+        ],
+        "challenges": [
+          "First in family to attend college"
+        ],
+        "completedTasks": [],
+        "bookmarkedOpportunities": [],
+        "savedMentors": [],
+        "bookedSessions": []
+      }
+    },
+    {
+      "id": "user-1796202207714",
+      "name": "Jeorge",
+      "email": "jeorge@chitkara.edu.in",
+      "password": "123456",
+      "avatar": "J",
+      "roleTag": "Semester 1 (Freshman / 1st Year)",
+      "profile": {
+        "id": "user-1796202207714",
+        "name": "Jeorge",
+        "email": "jeorge@chitkara.edu.in",
+        "role": "student",
+        "isFirstGen": true,
+        "degree": "Computer Science (B.S.)",
+        "semester": "Semester 1 (Freshman / 1st Year)",
+        "careerChoiceStatus": "exploring",
+        "targetCareer": "Software Engineering / Tech",
+        "skillLevel": "beginner",
+        "interests": [
+          "Web Development"
+        ],
+        "currentSkills": [
+          "Python Basics"
+        ],
+        "goals": [
+          "Build my first real project and put it on GitHub"
+        ],
+        "challenges": [
+          "First in family to attend college"
+        ],
+        "completedTasks": [],
+        "bookmarkedOpportunities": [],
+        "savedMentors": [],
+        "bookedSessions": []
+      }
+    },
+    {
+      "id": "user-1796202272392",
+      "name": "Div",
+      "email": "divyansh1@gmail.com",
+      "password": "1234567",
+      "avatar": "D",
+      "roleTag": "Semester 1 (Freshman / 1st Year)",
+      "profile": {
+        "id": "user-1796202272392",
+        "name": "Div",
+        "email": "divyansh1@gmail.com",
+        "role": "student",
+        "isFirstGen": true,
+        "degree": "Computer Science (B.S.)",
+        "semester": "Semester 1 (Freshman / 1st Year)",
+        "careerChoiceStatus": "exploring",
+        "targetCareer": "Software Engineering / Tech",
+        "skillLevel": "absolute_beginner",
+        "interests": [
+          "Web Development",
+          "AI & Machine Learning"
+        ],
+        "currentSkills": [
+          "Python Basics"
+        ],
+        "goals": [
+          "Build my first real project and put it on GitHub",
+          "build an ai app"
+        ],
+        "challenges": [
+          "First in family to attend college",
+          "First in family to attend college (no parent guidance)"
+        ],
+        "completedTasks": [
+          "task-vscode",
+          "custom-8e9db2d4f5-step-2",
+          "task-terminal",
+          "custom-8e9db2d4f5-step-4"
+        ],
+        "bookmarkedOpportunities": [],
+        "savedMentors": [],
+        "bookedSessions": [],
+        "customGoalPlans": {
+          "build an ai app": {
+            "summary": "Build your first beginner-friendly AI chatbot using your Python skills and a free API key step by step.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "phase": "Do First",
+                "title": "Set up your code editor",
+                "detail": "Download VS Code and install Python so you have a working workspace to write your AI app code.",
+                "timeEstimate": "30 mins",
+                "linkedTaskId": "task-vscode",
+                "actionTab": "roadmaps",
+                "actionLabel": "Open Setup Guide"
+              },
+              {
+                "stepNumber": 2,
+                "phase": "Do Second",
+                "title": "Get a free AI model key",
+                "detail": "Sign up for a free developer account on OpenAI or Google AI Studio to get an API key that powers your app.",
+                "timeEstimate": "20 mins",
+                "linkedTaskId": "custom-8e9db2d4f5-step-2",
+                "actionTab": "glossary",
+                "actionLabel": "Learn What APIs Are"
+              },
+              {
+                "stepNumber": 3,
+                "phase": "Do Third",
+                "title": "Write a basic Python chat script",
+                "detail": "Use Python to connect to your AI API key and write a simple script that answers questions you type into the terminal.",
+                "timeEstimate": "1 hour",
+                "linkedTaskId": "task-terminal",
+                "actionTab": "community",
+                "actionLabel": "Ask for Code Help"
+              },
+              {
+                "stepNumber": 4,
+                "phase": "Then Finish",
+                "title": "Turn it into a web page with Streamlit",
+                "detail": "Use Streamlit, a beginner-friendly Python library, to give your AI script a visual web interface you can share with friends.",
+                "timeEstimate": "1-2 hours",
+                "linkedTaskId": "custom-8e9db2d4f5-step-4",
+                "actionTab": "opportunities",
+                "actionLabel": "Show Off Project"
+              }
+            ],
+            "isAiGenerated": true,
+            "provider": "gemini",
+            "generatedAt": "2026-12-02T09:09:44.571Z"
+          }
+        }
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-1796114479837",
+      "question": "How to manage upskilling myself while managing semester exams and college curicullam",
+      "askedBy": "Marcus Chen (Semester 3 (Sophomore / 2nd Year))",
+      "category": "Mindset & Imposter Syndrome",
+      "upvotes": 4,
+      "createdAt": "Just now",
+      "answers": []
+    },
+    {
+      "id": "q-1",
+      "question": "Everyone in my CS101 class seems to already know how to code and use GitHub. Am I too late starting as an absolute beginner?",
+      "askedBy": "Elena R. (1st Semester CS)",
+      "category": "Mindset & Imposter Syndrome",
+      "upvotes": 142,
+      "createdAt": "2 days ago",
+      "answers": [
+        {
+          "id": "ans-1",
+          "author": "Arjun Mehta (Software Engineer @ Stripe, First-Gen Alum)",
+          "authorAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+          "isVerifiedMentor": true,
+          "content": "You are 100% NOT too late! What you are seeing is an illusion: a loud minority of students who had high school computer camps or tech-savvy parents love raising their hands and showing off in the first 4 weeks. By week 8, everyone hits the exact same learning wall when actual theoretical concepts arrive. Consistency and willingness to ask questions beat pre-college head starts every single time.",
+          "upvotes": 128
+        }
+      ]
+    },
+    {
+      "id": "q-2",
+      "question": "Which skills should I actually learn alongside my degree during my first year? Everyone gives conflicting advice.",
+      "askedBy": "Kiran P. (1st Semester IT)",
+      "category": "Skills & Priorities",
+      "upvotes": 98,
+      "createdAt": "4 days ago",
+      "answers": [
+        {
+          "id": "ans-2",
+          "author": "Rohan Kulkarni (Frontend Developer @ Shopify, First-Gen Alum)",
+          "authorAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+          "isVerifiedMentor": true,
+          "content": "Here is the honest truth seniors wish someone told them:\n1. Learn ONE language deeply (Python or JavaScript) — do not jump around.\n2. Learn Git basics (how to commit code and push it to GitHub).\n3. Build ONE small project that has buttons and inputs rather than just console prints.\nIgnore Docker, Kubernetes, AWS cloud architectures, and hard LeetCode problems until at least year 2. Master the basics first!",
+          "upvotes": 85
+        }
+      ]
+    },
+    {
+      "id": "q-3",
+      "question": "I feel awkward going to professor office hours. What do I even say if I don't know what I don't know?",
+      "askedBy": "Jaylen W. (2nd Semester Engineering)",
+      "category": "College Navigation",
+      "upvotes": 76,
+      "createdAt": "1 week ago",
+      "answers": [
+        {
+          "id": "ans-3",
+          "author": "Ananya Sharma (Senior @ Texas A&M, Google APM)",
+          "authorAvatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+          "isVerifiedMentor": true,
+          "content": "Use this magic sentence: 'Professor, I was working through homework problem #3 and my logic seems to fail at this step. Could you walk me through the mental model of how you approach this?' Professors love hearing that because it shows you tried rather than asking them to do it for you. Also, you can bring a classmate with you for moral support!",
+          "upvotes": 69
+        }
+      ]
+    }
+  ],
+  "mentors": [
+    {
+      "id": "mentor-arjun",
+      "userId": "user-mentor-arjun",
+      "name": "Arjun Mehta",
+      "role": "Software Engineer @ Stripe",
+      "almaMater": "UC Berkeley '23 (First-Generation College Graduate)",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      "isFirstGen": true,
+      "badge": "First-Gen Alum",
+      "location": "San Francisco, CA",
+      "bio": "I was the very first person in my family to attend university. My freshman year, I didn't know what a 'terminal' was and failed my first programming midterm. I figured out how to study, built simple web apps, and eventually landed internships. You don't need family connections to succeed in tech — I will teach you the unspoken rules.",
+      "specialties": [
+        "Imposter Syndrome",
+        "Freshman Resume Building",
+        "Breaking into Web Dev",
+        "Office Hours Etiquette"
+      ],
+      "degreeBackground": "Computer Science (Switched from Undecided)",
+      "availableFor": [
+        "15-min Coffee Chat",
+        "Resume Review",
+        "Async Q&A"
+      ],
+      "rating": 5,
+      "reviewsCount": 38,
+      "helpfulAnswers": 64,
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "calendly": "https://calendly.com/sample-firstgen/15min"
+    },
+    {
+      "id": "mentor-ananya",
+      "userId": "user-mentor-ananya",
+      "name": "Ananya Sharma",
+      "role": "Senior Student & Incoming APM @ Google",
+      "almaMater": "Texas A&M University '25 (First-Gen Student)",
+      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+      "isFirstGen": true,
+      "badge": "First-Gen Senior",
+      "location": "Austin, TX",
+      "bio": "Growing up in a working-class household, my parents had no idea what 'product management' or 'software internships' meant. I spent my freshman year feeling awkward talking to professors. Once I learned how to ask for help without shame, everything opened up. Let's make sure you don't waste 2 semesters guessing.",
+      "specialties": [
+        "Non-Traditional Paths",
+        "Talking to Professors",
+        "Hackathon Survival for Newbies",
+        "Scholarship Essays"
+      ],
+      "degreeBackground": "Information Systems & Computer Science",
+      "availableFor": [
+        "15-min Coffee Chat",
+        "Scholarship Essay Feedback",
+        "Async Q&A"
+      ],
+      "rating": 4.9,
+      "reviewsCount": 47,
+      "helpfulAnswers": 89,
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "calendly": "https://calendly.com/sample-firstgen/15min"
+    },
+    {
+      "id": "mentor-rohan",
+      "userId": "user-mentor-rohan",
+      "name": "Rohan Kulkarni",
+      "role": "Frontend Developer @ Shopify",
+      "almaMater": "Florida International Univ '22 (First-Gen Graduate)",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+      "isFirstGen": true,
+      "badge": "First-Gen Alum",
+      "location": "Miami, FL",
+      "bio": "I commuted from home to save money and worked 25 hours a week at a retail store during my degree. If you have limited time and financial pressure, I can show you how to maximize 5 hours a week on high-leverage skills rather than wasting time on things that don't matter.",
+      "specialties": [
+        "Balancing Work & College",
+        "GitHub Demystified",
+        "First React Project",
+        "Cold Outreach That Works"
+      ],
+      "degreeBackground": "Computer Science (Commuter Student)",
+      "availableFor": [
+        "15-min Coffee Chat",
+        "Portfolio Review",
+        "Async Q&A"
+      ],
+      "rating": 4.95,
+      "reviewsCount": 52,
+      "helpfulAnswers": 112,
+      "languages": [
+        "English",
+        "Marathi"
+      ],
+      "calendly": "https://calendly.com/sample-firstgen/15min"
+    },
+    {
+      "id": "mentor-maya",
+      "userId": "user-mentor-maya",
+      "name": "Maya Patel",
+      "role": "Cloud Solutions Associate @ Microsoft",
+      "almaMater": "Rutgers University '24 (First-Gen Student)",
+      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
+      "isFirstGen": true,
+      "badge": "Recent Graduate",
+      "location": "New York, NY",
+      "bio": "I started college with zero coding experience and thought everyone else was a genius child prodigy. Turned out most were just bluffing! I won 2 diversity scholarships that paid for my final two years of tuition. Happy to review your scholarship essays or help you plan your freshman semester.",
+      "specialties": [
+        "Zero Prior Coding",
+        "Scholarship Hunting",
+        "Demystifying Tech Jargon",
+        "Building Confidence"
+      ],
+      "degreeBackground": "Electrical & Computer Engineering",
+      "availableFor": [
+        "15-min Coffee Chat",
+        "Scholarship Review",
+        "Async Q&A"
+      ],
+      "rating": 5,
+      "reviewsCount": 29,
+      "helpfulAnswers": 54,
+      "languages": [
+        "English",
+        "Gujarati"
+      ],
+      "calendly": "https://calendly.com/sample-firstgen/15min"
+    }
+  ],
+  "customGlossary": [
+    {
+      "id": "term-dyn-b37b5674e3",
+      "term": "Projects",
+      "category": "Career & Internships",
+      "jargonDefinition": "Temporary endeavors undertaken to create a unique product, service, or result with defined objectives, timelines, and budgets.",
+      "plainEnglish": "A project is just a task or assignment with a specific goal and a deadline, like building a website, planning an event, or writing a research paper.",
+      "whyItMatters": "Employers and professors love projects because they show you can actually take an idea and bring it to life from start to finish.",
+      "beginnerAction": "Whenever you build something cool in your spare time or for a class, call it a 'project' on your resume to show off your hands-on skills.",
+      "isDynamic": true,
+      "source": "gemini",
+      "queryKey": "projects"
+    }
+  ]
+}
