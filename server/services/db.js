@@ -17,259 +17,19 @@ const __dirname = path.dirname(__filename);
 const dataDir = path.join(__dirname, '../data');
 const storeFile = path.join(dataDir, 'store.json');
 
-// Default student profiles across all 4 years for quick 1-click test login
+// Retired built-in demo IDs (removed student demo accounts and extra mentor demo accounts)
+const RETIRED_DEMO_USER_IDS = [
+  'user-alex-y1',
+  'user-marcus-y2',
+  'user-ananya-y3',
+  'user-diego-y4',
+  'user-mentor-arjun',
+  'user-mentor-ananya',
+  'user-mentor-rohan'
+];
+
+// Single verified mentor demo profile for quick 1-click test login
 const demoUsers = [
-  {
-    id: 'user-alex-y1',
-    email: 'alex@firstgen.edu',
-    password: 'password123',
-    name: 'Alex Rivera',
-    avatar: 'A',
-    roleTag: 'Year 1 (Freshman)',
-    profile: {
-      id: 'user-alex-y1',
-      name: 'Alex Rivera',
-      email: 'alex@firstgen.edu',
-      isFirstGen: true,
-      degree: 'Computer Science (B.S.)',
-      semester: 'Semester 1 (Freshman / 1st Year)',
-      careerChoiceStatus: 'exploring',
-      targetCareer: 'Software Engineering / Web Tech',
-      skillLevel: 'absolute_beginner',
-      interests: ['Web Development', 'Building Projects', 'Open Source'],
-      currentSkills: ['None yet'],
-      goals: [
-        'Build my first real project and put it on GitHub',
-        'Find freshman scholarships to pay for tuition/books'
-      ],
-      challenges: [
-        'First in family to attend college',
-        'Feeling imposter syndrome compared to classmates who coded in high school'
-      ],
-      completedTasks: ['task-vscode'],
-      bookmarkedOpportunities: ['opp-google-step', 'opp-generation-google'],
-      savedMentors: ['mentor-arjun'],
-      bookedSessions: []
-    }
-  },
-  {
-    id: 'user-marcus-y2',
-    email: 'marcus@firstgen.edu',
-    password: 'password123',
-    name: 'Marcus Chen',
-    avatar: 'M',
-    roleTag: 'Year 2 (Sophomore)',
-    profile: {
-      id: 'user-marcus-y2',
-      name: 'Marcus Chen',
-      email: 'marcus@firstgen.edu',
-      isFirstGen: true,
-      degree: 'Software Engineering',
-      semester: 'Semester 3 (Sophomore / 2nd Year)',
-      careerChoiceStatus: 'know',
-      targetCareer: 'Frontend & Full-Stack Engineering',
-      skillLevel: 'beginner',
-      interests: ['Web Development', 'Open Source Software'],
-      currentSkills: ['HTML/CSS', 'Basic JavaScript', 'Git'],
-      goals: [
-        'Build a full-stack CRUD application (React + Node.js API)',
-        'Apply to sophomore exploratory programs (Google STEP / Microsoft Explore)'
-      ],
-      challenges: [
-        'Financial pressure / need to balance study with paid work',
-        'No family members in tech or corporate careers'
-      ],
-      completedTasks: ['task-vscode', 'task-terminal', 'task-github-account', 'task-portfolio-site'],
-      bookmarkedOpportunities: ['opp-microsoft-explore', 'opp-outreachy'],
-      savedMentors: ['mentor-rohan'],
-      bookedSessions: []
-    }
-  },
-  {
-    id: 'user-ananya-y3',
-    email: 'ananya@firstgen.edu',
-    password: 'password123',
-    name: 'Ananya Sharma',
-    avatar: 'A',
-    roleTag: 'Year 3 (Junior)',
-    profile: {
-      id: 'user-ananya-y3',
-      name: 'Ananya Sharma',
-      email: 'ananya@firstgen.edu',
-      isFirstGen: true,
-      degree: 'Computer Science (B.S.)',
-      semester: 'Junior (3rd Year)',
-      careerChoiceStatus: 'know',
-      targetCareer: 'Software Engineering (SWE)',
-      skillLevel: 'intermediate',
-      interests: ['Web Development', 'AI & Machine Learning', 'Cloud & Infrastructure'],
-      currentSkills: ['React', 'Node.js', 'Python', 'Git/GitHub', 'SQL'],
-      goals: [
-        'Land a paid summer Software Engineering (SWE) internship',
-        'Master technical coding interview patterns (NeetCode 150 / LeetCode)',
-        'Build a complex full-stack capstone project with real users'
-      ],
-      challenges: [
-        'Feeling imposter syndrome during technical coding interviews',
-        'No family connections for job referrals'
-      ],
-      completedTasks: [
-        'task-vscode', 'task-terminal', 'task-github-account',
-        'task-portfolio-site', 'task-micro-project',
-        'task-learn-react', 'task-build-crud-app', 'task-build-resume-y2'
-      ],
-      bookmarkedOpportunities: ['opp-swe-summer-intern', 'opp-ghc-scholarship', 'opp-palantir-future'],
-      savedMentors: ['mentor-arjun'],
-      bookedSessions: [
-        {
-          id: 'book-junior-1',
-          mentorId: 'mentor-arjun',
-          mentorName: 'Arjun Mehta',
-          type: '15-min Coffee Chat',
-          date: 'Tomorrow at 4:30 PM EST',
-          status: 'Confirmed',
-          topic: 'Junior technical interview prep & resume critique for SWE internships'
-        }
-      ]
-    }
-  },
-  {
-    id: 'user-diego-y4',
-    email: 'diego@firstgen.edu',
-    password: 'password123',
-    name: 'Diego Rodriguez',
-    avatar: 'D',
-    roleTag: 'Year 4 (Senior)',
-    profile: {
-      id: 'user-diego-y4',
-      name: 'Diego Rodriguez',
-      email: 'diego@firstgen.edu',
-      isFirstGen: true,
-      degree: 'Computer Science & Systems',
-      semester: 'Senior (4th Year)',
-      careerChoiceStatus: 'know',
-      targetCareer: 'Full-Time Software Engineer',
-      skillLevel: 'intermediate',
-      interests: ['Cloud & Infrastructure', 'System Design', 'Web Development'],
-      currentSkills: ['React', 'Node.js', 'TypeScript', 'Docker', 'AWS'],
-      goals: [
-        'Secure multiple full-time New Grad SWE offers',
-        'Master system design and production software engineering',
-        'Become a mentor to guide younger first-gen students'
-      ],
-      challenges: [
-        'Navigating full-time job offers and career transition without mentor guidance'
-      ],
-      completedTasks: [
-        'task-vscode', 'task-terminal', 'task-github-account',
-        'task-portfolio-site', 'task-micro-project',
-        'task-learn-react', 'task-build-crud-app', 'task-build-resume-y2', 'task-apply-exploratory',
-        'task-pick-specialization', 'task-capstone-project', 'task-dsa-basics', 'task-alumni-outreach'
-      ],
-      bookmarkedOpportunities: ['opp-new-grad-swe', 'opp-swe-summer-intern'],
-      savedMentors: ['mentor-ananya'],
-      bookedSessions: []
-    }
-  },
-  {
-    id: 'user-mentor-arjun',
-    email: 'arjun.mentor@firstgen.edu',
-    password: 'password123',
-    name: 'Arjun Mehta',
-    avatar: 'A',
-    roleTag: 'Verified Mentor',
-    profile: {
-      id: 'user-mentor-arjun',
-      mentorId: 'mentor-arjun',
-      name: 'Arjun Mehta',
-      email: 'arjun.mentor@firstgen.edu',
-      role: 'mentor',
-      isFirstGen: true,
-      jobRole: 'Software Engineer @ Stripe',
-      almaMater: "UC Berkeley '23 (First-Generation College Graduate)",
-      degree: 'Computer Science (Switched from Undecided)',
-      semester: 'Mentor',
-      specialties: ['Imposter Syndrome', 'Freshman Resume Building', 'Breaking into Web Dev', 'Office Hours Etiquette'],
-      bio: "I was the very first person in my family to attend university. My freshman year, I didn't know what a 'terminal' was and failed my first programming midterm. I figured out how to study, built simple web apps, and eventually landed internships. You don't need family connections to succeed in tech — I will teach you the unspoken rules.",
-      availableFor: ['15-min Coffee Chat', 'Resume Review', 'Async Q&A'],
-      calendly: 'https://calendly.com/sample-firstgen/15min',
-      languages: ['English', 'Hindi'],
-      completedTasks: [],
-      bookmarkedOpportunities: [],
-      savedMentors: [],
-      bookedSessions: [
-        {
-          id: 'book-junior-1',
-          studentId: 'user-ananya-y3',
-          studentName: 'Ananya Sharma (Junior (3rd Year))',
-          mentorId: 'mentor-arjun',
-          mentorName: 'Arjun Mehta',
-          type: '15-min Coffee Chat',
-          date: 'Tomorrow at 4:30 PM EST',
-          status: 'Confirmed',
-          topic: 'Junior technical interview prep & resume critique for SWE internships'
-        }
-      ]
-    }
-  },
-  {
-    id: 'user-mentor-ananya',
-    email: 'ananya.mentor@firstgen.edu',
-    password: 'password123',
-    name: 'Ananya Sharma',
-    avatar: 'A',
-    roleTag: 'Verified Mentor',
-    profile: {
-      id: 'user-mentor-ananya',
-      mentorId: 'mentor-ananya',
-      name: 'Ananya Sharma',
-      email: 'ananya.mentor@firstgen.edu',
-      role: 'mentor',
-      isFirstGen: true,
-      jobRole: 'Senior Student & Incoming APM @ Google',
-      almaMater: "Texas A&M University '25 (First-Gen Student)",
-      degree: 'Information Systems & Computer Science',
-      semester: 'Mentor',
-      specialties: ['Non-Traditional Paths', 'Talking to Professors', 'Hackathon Survival for Newbies', 'Scholarship Essays'],
-      bio: "Growing up in a working-class household, my parents had no idea what 'product management' or 'software internships' meant. I spent my freshman year feeling awkward talking to professors. Once I learned how to ask for help without shame, everything opened up. Let's make sure you don't waste 2 semesters guessing.",
-      availableFor: ['15-min Coffee Chat', 'Scholarship Essay Feedback', 'Async Q&A'],
-      calendly: 'https://calendly.com/sample-firstgen/15min',
-      languages: ['English', 'Hindi'],
-      completedTasks: [],
-      bookmarkedOpportunities: [],
-      savedMentors: [],
-      bookedSessions: []
-    }
-  },
-  {
-    id: 'user-mentor-rohan',
-    email: 'rohan.mentor@firstgen.edu',
-    password: 'password123',
-    name: 'Rohan Kulkarni',
-    avatar: 'R',
-    roleTag: 'Verified Mentor',
-    profile: {
-      id: 'user-mentor-rohan',
-      mentorId: 'mentor-rohan',
-      name: 'Rohan Kulkarni',
-      email: 'rohan.mentor@firstgen.edu',
-      role: 'mentor',
-      isFirstGen: true,
-      jobRole: 'Frontend Developer @ Shopify',
-      almaMater: "Florida International Univ '22 (First-Gen Graduate)",
-      degree: 'Computer Science (Commuter Student)',
-      semester: 'Mentor',
-      specialties: ['Balancing Work & College', 'GitHub Demystified', 'First React Project', 'Cold Outreach That Works'],
-      bio: "I commuted from home to save money and worked 25 hours a week at a retail store during my degree. If you have limited time and financial pressure, I can show you how to maximize 5 hours a week on high-leverage skills rather than wasting time on things that don't matter.",
-      availableFor: ['15-min Coffee Chat', 'Portfolio Review', 'Async Q&A'],
-      calendly: 'https://calendly.com/sample-firstgen/15min',
-      languages: ['English', 'Marathi'],
-      completedTasks: [],
-      bookmarkedOpportunities: [],
-      savedMentors: [],
-      bookedSessions: []
-    }
-  },
   {
     id: 'user-mentor-maya',
     email: 'maya@firstgen.edu',
@@ -346,11 +106,11 @@ let initPromise = null;
 async function seedDatabase() {
   const legacyStore = loadLegacyStore();
 
-  // 1. Seed Users (preserve existing store.json users + ensure all default demo users exist)
+  // 1. Seed Users (preserve real accounts, keep only the single mentor demo account, remove retired demo accounts)
   const existingUserCount = await UserModel.countDocuments();
   if (existingUserCount === 0) {
     const initialUsers = Array.isArray(legacyStore?.users) && legacyStore.users.length > 0
-      ? [...legacyStore.users]
+      ? legacyStore.users.filter(u => !RETIRED_DEMO_USER_IDS.includes(u.id))
       : [...demoUsers];
 
     for (const defUser of demoUsers) {
@@ -368,6 +128,7 @@ async function seedDatabase() {
     }));
     await UserModel.insertMany(normalizedUsers, { ordered: false });
   } else {
+    await UserModel.deleteMany({ id: { $in: RETIRED_DEMO_USER_IDS } });
     for (const defUser of demoUsers) {
       const existing = await UserModel.findOne({ id: defUser.id }).lean();
       if (!existing) {
@@ -384,13 +145,19 @@ async function seedDatabase() {
     }
   }
 
-  // 2. Seed active session state
+  // 2. Seed active session state (and clear if it pointed to a retired demo account)
   const existingState = await AppStateModel.findOne({ key: 'activeSession' }).lean();
   if (!existingState) {
+    const legacyUserId = legacyStore?.currentUserId ?? null;
     await AppStateModel.create({
       key: 'activeSession',
-      currentUserId: legacyStore?.currentUserId ?? null
+      currentUserId: RETIRED_DEMO_USER_IDS.includes(legacyUserId) ? null : legacyUserId
     });
+  } else if (existingState.currentUserId && RETIRED_DEMO_USER_IDS.includes(existingState.currentUserId)) {
+    await AppStateModel.updateOne(
+      { key: 'activeSession' },
+      { $set: { currentUserId: null } }
+    );
   }
 
   // 3. Sync Roadmaps catalog from JSON
@@ -521,7 +288,7 @@ export const db = {
 
   // AUTH
   getDemoUsers: async () => {
-    const users = await UserModel.find({}).sort({ _id: 1 }).lean();
+    const users = await UserModel.find({ id: { $in: demoUsers.map(u => u.id) } }).sort({ _id: 1 }).lean();
     return users.map(u => ({
       id: u.id,
       name: u.name,
@@ -556,6 +323,9 @@ export const db = {
     } else if (email) {
       const normalizedEmail = String(email).toLowerCase().trim();
       user = await UserModel.findOne({ email: normalizedEmail }).lean();
+      if (user && user.authProvider === 'google' && !user.password) {
+        throw new Error('This account uses Google Sign-In. Please click "Continue with Google" to log in.');
+      }
       if (user && user.password && password && user.password !== password) {
         throw new Error('Invalid email or password.');
       }
@@ -571,6 +341,47 @@ export const db = {
     return user.profile;
   },
 
+  loginWithGoogle: async ({ googleId, email, avatarUrl = '' } = {}) => {
+    if (!googleId && !email) return null;
+    const normalizedEmail = String(email || '').toLowerCase().trim();
+    let user = googleId ? await UserModel.findOne({ googleId }).lean() : null;
+    if (!user && normalizedEmail) {
+      user = await UserModel.findOne({ email: normalizedEmail }).lean();
+    }
+    if (!user) return null;
+
+    const nextAuthProvider = user.password
+      ? (user.authProvider === 'google' ? 'google' : 'hybrid')
+      : 'google';
+    const nextAvatarUrl = avatarUrl || user.avatarUrl || user.profile?.avatarUrl || '';
+    const updatedProfile = {
+      ...(user.profile || {}),
+      avatarUrl: nextAvatarUrl,
+      authProvider: nextAuthProvider
+    };
+
+    await UserModel.updateOne(
+      { id: user.id },
+      {
+        $set: {
+          googleId: googleId || user.googleId || null,
+          authProvider: nextAuthProvider,
+          avatarUrl: nextAvatarUrl,
+          'profile.avatarUrl': nextAvatarUrl,
+          'profile.authProvider': nextAuthProvider
+        }
+      }
+    );
+
+    await AppStateModel.findOneAndUpdate(
+      { key: 'activeSession' },
+      { $set: { currentUserId: user.id } },
+      { upsert: true }
+    );
+
+    return updatedProfile;
+  },
+
   isEmailAvailable: async (email) => {
     const normalizedEmail = String(email || '').toLowerCase().trim();
     if (!normalizedEmail) return false;
@@ -584,13 +395,20 @@ export const db = {
       throw new Error('Email address is required.');
     }
     const normalizedEmail = email.toLowerCase();
-    const existing = await UserModel.findOne({ email: normalizedEmail }).lean();
+    const existing = await UserModel.findOne({
+      $or: [
+        { email: normalizedEmail },
+        ...(userData.googleId ? [{ googleId: userData.googleId }] : [])
+      ]
+    }).lean();
     if (existing) {
       throw new Error('An account with this email already exists.');
     }
 
     const newId = `user-${Date.now()}`;
     const isMentor = userData.accountType === 'mentor' || userData.role === 'mentor';
+    const authProvider = userData.authProvider === 'google' ? 'google' : 'local';
+    const avatarUrl = String(userData.avatarUrl || '').trim();
 
     let newProfile;
     let roleTag;
@@ -604,6 +422,8 @@ export const db = {
         name: userData.name || 'First-Gen Mentor',
         email,
         role: 'mentor',
+        authProvider,
+        avatarUrl,
         isFirstGen: true,
         jobRole: userData.jobRole || userData.roleTitle || 'Mentor & First-Gen Guide',
         almaMater: userData.almaMater || 'First-Gen College Graduate',
@@ -630,7 +450,7 @@ export const db = {
         name: newProfile.name,
         role: newProfile.jobRole,
         almaMater: newProfile.almaMater,
-        avatar: userData.avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(newProfile.name)}`,
+        avatar: avatarUrl || userData.avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(newProfile.name)}`,
         isFirstGen: true,
         badge: 'First-Gen Alum',
         location: userData.location || 'Remote',
@@ -652,6 +472,8 @@ export const db = {
         name: userData.name || 'First-Gen Student',
         email,
         role: 'student',
+        authProvider,
+        avatarUrl,
         isFirstGen: true,
         degree: userData.degree || 'Computer Science (B.S.)',
         semester: userData.semester || 'Semester 1 (Freshman / 1st Year)',
@@ -670,12 +492,19 @@ export const db = {
       };
     }
 
+    const storedPassword = authProvider === 'google' && !userData.password
+      ? null
+      : (userData.password || 'password123');
+
     await UserModel.create({
       id: newId,
       name: newProfile.name,
       email: normalizedEmail,
-      password: userData.password || 'password123',
+      password: storedPassword,
+      googleId: userData.googleId || null,
+      authProvider,
       avatar: newProfile.name.charAt(0).toUpperCase(),
+      avatarUrl,
       roleTag,
       profile: newProfile
     });

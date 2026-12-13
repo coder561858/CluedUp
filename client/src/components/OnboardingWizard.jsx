@@ -102,7 +102,7 @@ export default function OnboardingWizard({ isOpen, onClose, currentProfile, onSa
           'Feeling imposter syndrome compared to classmates who coded in high school'
         ]
       });
-      setStep(isNewSignup ? 2 : 1);
+      setStep(isNewSignup && currentProfile?.authProvider !== 'google' ? 2 : 1);
       setCustomGoalInput('');
       setSaveError('');
     }
@@ -318,6 +318,14 @@ export default function OnboardingWizard({ isOpen, onClose, currentProfile, onSa
           {/* STEP 1: Degree & Semester */}
           {step === 1 && (
             <div className="space-y-6">
+              {currentProfile?.authProvider === 'google' && currentProfile?.email && (
+                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <span>
+                    Verified with Google (<strong>{currentProfile.email}</strong>) — select your college year and goals to finish creating your account.
+                  </span>
+                </div>
+              )}
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <GraduationCap className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />

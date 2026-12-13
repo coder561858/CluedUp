@@ -8,9 +8,7 @@ import {
   MessageSquare,
   SlidersHorizontal,
   LogIn,
-  LogOut,
-  Sun,
-  Moon
+  LogOut
 } from 'lucide-react';
 
 export default function Navbar({
@@ -18,8 +16,6 @@ export default function Navbar({
   setActiveTab,
   profile,
   isAuthenticated = true,
-  theme = 'light',
-  onToggleTheme,
   onOpenOnboarding,
   onOpenLogin,
   onLogout,
@@ -43,44 +39,23 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-14">
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo */}
           <div
-            className="flex items-center gap-3 cursor-pointer select-none"
+            className="flex items-center cursor-pointer select-none"
             onClick={() => setActiveTab('dashboard')}
           >
-            <div className="w-10 h-10 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-800 dark:border-slate-700 flex items-center justify-center text-emerald-400 shadow-xs">
-              <Compass className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="flex items-center">
-                <span className="font-brand italic font-extrabold text-2xl tracking-tight text-slate-900 dark:text-white leading-tight py-0.5 pr-1">
-                  Clued
-                  <span className="inline-block pr-1.5 bg-gradient-to-r from-emerald-500 to-teal-400 dark:from-emerald-400 dark:to-cyan-300 bg-clip-text text-transparent">
-                    Up
-                  </span>
-                </span>
-              </div>
-            </div>
+            <span className="font-brand italic font-extrabold text-2xl tracking-tight text-slate-900 dark:text-white leading-tight py-0.5 pr-1">
+              Clued
+              <span className="inline-block pr-1.5 bg-gradient-to-r from-emerald-500 to-teal-400 dark:from-emerald-400 dark:to-cyan-300 bg-clip-text text-transparent">
+                Up
+              </span>
+            </span>
           </div>
 
-          {/* Actions: Theme Toggle + Profile / Login */}
+          {/* Actions: Profile / Login */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Dark Mode Toggle Button */}
-            <button
-              onClick={onToggleTheme}
-              className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all shadow-xs"
-              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              aria-label="Toggle dark mode"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400 animate-in spin-in-180 duration-200" />
-              ) : (
-                <Moon className="w-4 h-4 text-slate-600 transition-transform" />
-              )}
-            </button>
-
             {isAuthenticated && profile ? (
               <>
                 {profile.role !== 'mentor' && (
@@ -100,9 +75,18 @@ export default function Navbar({
                   className={`flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 ${profile.role !== 'mentor' ? 'cursor-pointer hover:border-emerald-500 dark:hover:border-emerald-600' : ''} transition-all shadow-xs`}
                   title={profile.role === 'mentor' ? 'Mentor Account' : 'Click to update your academic goals'}
                 >
-                  <div className="w-7 h-7 rounded-lg bg-slate-900 text-white font-extrabold flex items-center justify-center text-xs">
-                    {profile.name?.charAt(0) || (profile.role === 'mentor' ? 'M' : 'S')}
-                  </div>
+                  {profile.avatarUrl ? (
+                    <img
+                      src={profile.avatarUrl}
+                      alt={profile.name || 'User'}
+                      referrerPolicy="no-referrer"
+                      className="w-7 h-7 rounded-lg object-cover border border-slate-200 dark:border-slate-700"
+                    />
+                  ) : (
+                    <div className="w-7 h-7 rounded-lg bg-slate-900 text-white font-extrabold flex items-center justify-center text-xs">
+                      {profile.name?.charAt(0) || (profile.role === 'mentor' ? 'M' : 'S')}
+                    </div>
+                  )}
                   <div className="text-left hidden sm:block">
                     <div className="flex items-center gap-1.5">
                       <span className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
@@ -136,9 +120,11 @@ export default function Navbar({
             )}
           </div>
         </div>
+      </div>
 
-        {/* Navigation Tabs */}
-        <nav className="flex space-x-1 sm:space-x-2 overflow-x-auto py-2 scrollbar-none border-t border-slate-100 dark:border-slate-800">
+      {/* Navigation Tabs */}
+      <div className="border-t border-slate-100 dark:border-slate-800">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 sm:space-x-2 overflow-x-auto py-2 scrollbar-none">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;

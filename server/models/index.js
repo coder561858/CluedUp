@@ -7,8 +7,11 @@ const userSchema = new Schema(
     id: { type: String, required: true, unique: true, index: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, index: true },
     password: { type: String, default: 'password123' },
+    googleId: { type: String, default: null, index: true },
+    authProvider: { type: String, default: 'local' },
     name: { type: String, required: true, trim: true },
     avatar: { type: String, default: 'C' },
+    avatarUrl: { type: String, default: '' },
     roleTag: { type: String, default: '' },
     profile: { type: Schema.Types.Mixed, required: true, default: () => ({}) }
   },

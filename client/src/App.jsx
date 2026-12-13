@@ -12,7 +12,7 @@ import BookMentorModal from './components/BookMentorModal.jsx';
 import ShapeGrid from './components/ShapeGrid.jsx';
 import FadeContent from './components/FadeContent.jsx';
 import { fetchJson, readJsonResponse } from './lib/utils.js';
-import { Compass, HelpCircle, BookOpen, Search, X, LogIn, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
+import { Compass, HelpCircle, BookOpen, Search, X, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
 
 // Evaluated once per page load: fresh browser/tab opens start logged out; reloads keep state.
 const IS_FRESH_OPEN = (() => {
@@ -53,23 +53,15 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [isBackendOffline, setIsBackendOffline] = useState(false);
 
-  // Dark Mode Theme State
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'light';
-  });
-
+  // Enforce Dark Mode only
   useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    document.documentElement.classList.add('dark');
+    try {
+      localStorage.setItem('theme', 'dark');
+    } catch {
+      // ignore storage errors
     }
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
-  };
+  }, []);
 
   // Core Data States
   const [profile, setProfile] = useState(null);
@@ -82,6 +74,7 @@ export default function App() {
   const [glossary, setGlossary] = useState([]);
   const [questions, setQuestions] = useState([]);
   const [demoUsers, setDemoUsers] = useState([]);
+  const [googleAuthConfig, setGoogleAuthConfig] = useState({ enabled: false, clientId: '' });
 
   // Selected mentor for quick booking from any view
   const [selectedMentorForBooking, setSelectedMentorForBooking] = useState(null);
@@ -120,7 +113,8 @@ export default function App() {
         menRes,
         gloRes,
         qRes,
-        demoRes
+        demoRes,
+        googleConfigRes
       ] = await Promise.all([
         safeGet('/api/auth/me'),
         safeGet('/api/recommendations'),
@@ -129,7 +123,8 @@ export default function App() {
         safeGet('/api/mentors'),
         safeGet('/api/glossary'),
         safeGet('/api/questions'),
-        safeGet('/api/auth/demo-users')
+        safeGet('/api/auth/demo-users'),
+        safeGet('/api/auth/google/config')
       ]);
       setIsBackendOffline(backendFailed);
 
@@ -152,6 +147,12 @@ export default function App() {
       if (gloRes.success) setGlossary(gloRes.terms || []);
       if (qRes.success) setQuestions(qRes.questions || []);
       if (demoRes.success) setDemoUsers(demoRes.demoUsers || []);
+      if (googleConfigRes.success) {
+        setGoogleAuthConfig({
+          enabled: Boolean(googleConfigRes.enabled),
+          clientId: googleConfigRes.clientId || ''
+        });
+      }
     } catch (err) {
       console.error('Error fetching data from API:', err);
     } finally {
@@ -163,19 +164,9 @@ export default function App() {
     loadAllData();
   }, []);
 
-  // Login handler
-  const handleLogin = async (credentials) => {
-    const { data } = await fetchJson('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(credentials)
-    });
-    if (!data.success) {
-      throw new Error(data.message || 'Login failed.');
-    }
+  const refreshAuthenticatedData = async (nextUser, { resetToDashboard = false } = {}) => {
     setIsBackendOffline(false);
-    setProfile(data.user);
-    // Refresh user-tailored recommendations, roadmaps, and mentors
+    setProfile(nextUser);
     const [recRes, roadRes, oppRes, mentorsRes, demoRes] = await Promise.all([
       fetch('/api/recommendations').then(readJsonResponse),
       fetch('/api/roadmaps').then(readJsonResponse),
@@ -192,9 +183,57 @@ export default function App() {
     if (oppRes.success) setOpportunities(oppRes.opportunities || []);
     if (mentorsRes.success) setMentors(mentorsRes.mentors || []);
     if (demoRes.success) setDemoUsers(demoRes.demoUsers || []);
-    if (data.user?.role === 'mentor' && !['dashboard', 'community'].includes(activeTab)) {
+    if (resetToDashboard || (nextUser?.role === 'mentor' && !['dashboard', 'community'].includes(activeTab))) {
       setActiveTab('dashboard');
     }
+  };
+
+  // Login handler
+  const handleLogin = async (credentials) => {
+    const { data } = await fetchJson('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(credentials)
+    });
+    if (!data.success) {
+      throw new Error(data.message || 'Login failed.');
+    }
+    await refreshAuthenticatedData(data.user);
+  };
+
+  // Google Sign-In handler (existing users log straight in; new students complete onboarding first)
+  const handleGoogleAuth = async (credential, accountType = 'student') => {
+    const { data } = await fetchJson('/api/auth/google', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ credential })
+    });
+    if (!data.success) {
+      throw new Error(data.message || 'Google Sign-In failed.');
+    }
+
+    if (data.needsOnboarding && data.setupToken && data.googleUser) {
+      if (accountType === 'mentor') {
+        return {
+          needsMentorDetails: true,
+          setupToken: data.setupToken,
+          googleUser: data.googleUser
+        };
+      }
+      setIsBackendOffline(false);
+      setPendingStudentSignup({
+        ...data.googleUser,
+        googleSetupToken: data.setupToken,
+        authProvider: 'google',
+        accountType: 'student'
+      });
+      setIsLoginModalOpen(false);
+      setIsOnboardingOpen(true);
+      return { needsStudentOnboarding: true };
+    }
+
+    await refreshAuthenticatedData(data.user, { resetToDashboard: true });
+    return { loggedIn: true };
   };
 
   // Step 1 of student signup: validate email without creating the account yet
@@ -223,26 +262,7 @@ export default function App() {
     if (!data.success) {
       throw new Error(data.message || 'Registration failed.');
     }
-    setIsBackendOffline(false);
-    setProfile(data.user);
-    const [recRes, roadRes, oppRes, mentorsRes, demoRes] = await Promise.all([
-      fetch('/api/recommendations').then(readJsonResponse),
-      fetch('/api/roadmaps').then(readJsonResponse),
-      fetch('/api/opportunities').then(readJsonResponse),
-      fetch('/api/mentors').then(readJsonResponse),
-      fetch('/api/auth/demo-users').then(readJsonResponse)
-    ]);
-    if (recRes.success) setRecommendations(recRes.recommendations);
-    if (roadRes.success) {
-      setRoadmaps(roadRes.roadmaps || []);
-      setAllRoadmaps(roadRes.allRoadmaps || roadRes.roadmaps || []);
-      setStudentYear(roadRes.studentYear || 1);
-    }
-    if (oppRes.success) setOpportunities(oppRes.opportunities || []);
-    if (mentorsRes.success) setMentors(mentorsRes.mentors || []);
-    if (demoRes.success) setDemoUsers(demoRes.demoUsers || []);
-
-    setActiveTab('dashboard');
+    await refreshAuthenticatedData(data.user, { resetToDashboard: true });
   };
 
   // Logout handler
@@ -421,11 +441,32 @@ export default function App() {
   const handleLookupGlossaryTerm = async (query) => {
     const trimmed = String(query || '').trim();
     if (!trimmed) return null;
+
+    const normalized = trimmed.toLowerCase();
+    const localMatch = glossary.find((g) =>
+      g.term?.toLowerCase().trim() === normalized ||
+      (g.queryKey && g.queryKey.toLowerCase().trim() === normalized)
+    );
+    if (localMatch) {
+      return localMatch;
+    }
+
+    if (!profile) {
+      setIsQuickDecoderOpen(false);
+      setIsLoginModalOpen(true);
+      return null;
+    }
+
     const { res, data } = await fetchJson('/api/glossary/lookup', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query: trimmed })
     });
+    if (res.status === 401 || data?.requiresAuth) {
+      setIsQuickDecoderOpen(false);
+      setIsLoginModalOpen(true);
+      return null;
+    }
     if (!res.ok || !data.success) {
       throw new Error(data.message || `Could not look up "${trimmed}".`);
     }
@@ -442,6 +483,19 @@ export default function App() {
     e?.preventDefault();
     const trimmed = decoderSearch.trim();
     if (!trimmed || quickLookupLoading) return;
+
+    const normalized = trimmed.toLowerCase();
+    const hasLocalExact = glossary.some((g) =>
+      g.term?.toLowerCase().trim() === normalized ||
+      (g.queryKey && g.queryKey.toLowerCase().trim() === normalized)
+    );
+    if (!profile && !hasLocalExact) {
+      setQuickLookupError('');
+      setIsQuickDecoderOpen(false);
+      setIsLoginModalOpen(true);
+      return;
+    }
+
     try {
       setQuickLookupError('');
       setQuickLookupLoading(true);
@@ -472,7 +526,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col font-sans text-slate-800 dark:text-slate-100 transition-colors relative">
+    <div className="min-h-screen bg-slate-950 flex flex-col font-sans text-slate-100 relative">
       {/* Interactive animated Squares grid background */}
       <div className="pointer-events-none fixed inset-0 z-0">
         <ShapeGrid
@@ -481,13 +535,13 @@ export default function App() {
           lineWidth={1}
           direction="diagonal"
           speed={0.4}
-          lineColor={theme === 'dark' ? '#1e293b' : '#cbd5e1'}
-          hoverColor={theme === 'dark' ? '#10b981' : '#059669'}
+          lineColor="#1c1c1c"
+          hoverColor="#10b981"
           hoverFillColor="#10b981"
-          fillOpacity={theme === 'dark' ? 0.16 : 0.12}
+          fillOpacity={0.16}
           glow={0.25}
           fade={0.5}
-          opacity={theme === 'dark' ? 0.65 : 0.55}
+          opacity={0.65}
         />
       </div>
 
@@ -498,8 +552,6 @@ export default function App() {
         profile={profile}
         studentYear={studentYear}
         isAuthenticated={!!profile}
-        theme={theme}
-        onToggleTheme={toggleTheme}
         onOpenOnboarding={() => setIsOnboardingOpen(true)}
         onOpenLogin={() => setIsLoginModalOpen(true)}
         onLogout={handleLogout}
@@ -529,20 +581,11 @@ export default function App() {
       {/* Logged Out Notice Banner if guest */}
       {!profile && (
         <div className="relative z-10 bg-slate-900 dark:bg-slate-900 text-white px-4 py-3 border-b border-slate-800">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 text-center sm:text-left">
-              <Compass className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>
-                You are currently exploring in <strong>Guest Mode</strong>. Log in or select any demo year to unlock personalized roadmaps and task tracking!
-              </span>
-            </div>
-            <button
-              onClick={() => setIsLoginModalOpen(true)}
-              className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition-all shadow-sm flex items-center gap-1.5 shrink-0"
-            >
-              <LogIn className="w-3.5 h-3.5" />
-              <span>Log In / Select Year</span>
-            </button>
+          <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-xs text-center">
+            <Compass className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>
+              You are currently exploring in <strong>Guest Mode</strong>. Log in or select any demo year to unlock personalized roadmaps and task tracking!
+            </span>
           </div>
         </div>
       )}
@@ -553,7 +596,7 @@ export default function App() {
           <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
             <div className="w-12 h-12 rounded-full border-4 border-emerald-600 border-t-transparent animate-spin" />
             <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">
-              Calibrating your first-gen navigator...
+              Calibrating your college journey...
             </p>
           </div>
         ) : (
@@ -564,8 +607,9 @@ export default function App() {
                 recommendations={recommendations}
                 studentYear={studentYear}
                 questions={questions}
-                theme={theme}
+                theme="dark"
                 onNavigateTab={setActiveTab}
+                onOpenQuickFinder={() => setIsQuickDecoderOpen(true)}
                 onOpenOnboarding={() => setIsOnboardingOpen(true)}
                 onOpenLogin={() => setIsLoginModalOpen(true)}
                 onSelectDemoUser={handleLogin}
@@ -630,6 +674,8 @@ export default function App() {
                   <GlossaryView
                     glossary={glossary}
                     onLookupTerm={handleLookupGlossaryTerm}
+                    isAuthenticated={!!profile}
+                    onOpenLogin={() => setIsLoginModalOpen(true)}
                   />
                 )}
 
@@ -648,20 +694,6 @@ export default function App() {
         )}
       </main>
 
-      {/* Floating Quick Word Finder Button (students & guests only) */}
-      {!isMentor && (
-        <div className="fixed bottom-6 right-6 z-30">
-          <button
-            onClick={() => setIsQuickDecoderOpen(true)}
-            className="flex items-center gap-2 px-4 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xl transition-all hover:scale-105 border border-slate-700"
-            title="Instant Word Finder"
-          >
-            <BookOpen className="w-4 h-4 text-emerald-400" />
-            <span>Quick Word Finder</span>
-          </button>
-        </div>
-      )}
-
       {/* Quick Word Finder Modal */}
       {!isMentor && isQuickDecoderOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -669,7 +701,7 @@ export default function App() {
             <div className="bg-slate-900 dark:bg-slate-950 p-5 text-white flex items-center justify-between border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-emerald-400" />
-                <h3 className="text-base font-bold">Instant Word Finder</h3>
+                <h3 className="text-base font-bold">Quick Word Finder</h3>
               </div>
               <button
                 onClick={() => setIsQuickDecoderOpen(false)}
@@ -702,7 +734,7 @@ export default function App() {
                     className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-bold shrink-0 inline-flex items-center gap-1.5 transition-colors"
                   >
                     {quickLookupLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                    <span>{quickLookupLoading ? 'Looking up...' : 'Define'}</span>
+                    <span>{quickLookupLoading ? 'Looking up...' : (!profile ? 'Log in to Define' : 'Define')}</span>
                   </button>
                 )}
               </form>
@@ -718,7 +750,15 @@ export default function App() {
                 {matchingQuickTerms.length === 0 && decoderSearch.trim() ? (
                   <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
                     <p className="text-xs text-slate-600 dark:text-slate-300">
-                      No saved entry for <strong>&quot;{decoderSearch.trim()}&quot;</strong> yet.
+                      {!profile ? (
+                        <>
+                          <strong>&quot;{decoderSearch.trim()}&quot;</strong> is not in the starter dictionary. Log in or sign up to look up new words.
+                        </>
+                      ) : (
+                        <>
+                          No saved entry for <strong>&quot;{decoderSearch.trim()}&quot;</strong> yet.
+                        </>
+                      )}
                     </p>
                     <button
                       type="button"
@@ -727,7 +767,13 @@ export default function App() {
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-bold transition-colors"
                     >
                       {quickLookupLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <BookOpen className="w-3.5 h-3.5" />}
-                      <span>{quickLookupLoading ? 'Getting Plain English Meaning...' : 'Get Plain English Meaning'}</span>
+                      <span>
+                        {quickLookupLoading
+                          ? 'Getting Plain English Meaning...'
+                          : !profile
+                            ? 'Log In / Sign Up to Look Up'
+                            : 'Get Plain English Meaning'}
+                      </span>
                     </button>
                   </div>
                 ) : (
@@ -769,7 +815,9 @@ export default function App() {
         isOpen={isLoginModalOpen}
         onClose={() => setIsLoginModalOpen(false)}
         demoUsers={demoUsers}
+        googleAuthConfig={googleAuthConfig}
         onLogin={handleLogin}
+        onGoogleAuth={handleGoogleAuth}
         onRegister={handleRegister}
         onStartStudentSignup={handleStartStudentSignup}
       />

@@ -9,7 +9,12 @@ import {
   X
 } from 'lucide-react';
 
-export default function GlossaryView({ glossary = [], onLookupTerm }) {
+export default function GlossaryView({
+  glossary = [],
+  onLookupTerm,
+  isAuthenticated = true,
+  onOpenLogin
+}) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [lookupLoading, setLookupLoading] = useState(false);
@@ -45,6 +50,10 @@ export default function GlossaryView({ glossary = [], onLookupTerm }) {
   const handleLookupSubmit = async (e) => {
     e?.preventDefault();
     if (!trimmedSearch || !onLookupTerm || lookupLoading) return;
+    if (!isAuthenticated && !hasExactTermMatch) {
+      if (onOpenLogin) onOpenLogin();
+      return;
+    }
     try {
       setLookupError('');
       setLookupLoading(true);
@@ -124,7 +133,7 @@ export default function GlossaryView({ glossary = [], onLookupTerm }) {
               className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-bold shrink-0 inline-flex items-center gap-1.5 transition-colors"
             >
               {lookupLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-              <span>{lookupLoading ? 'Searching...' : 'Define'}</span>
+              <span>{lookupLoading ? 'Searching...' : (!isAuthenticated && !hasExactTermMatch ? 'Log in to Define' : 'Define')}</span>
             </button>
           )}
         </form>
@@ -151,7 +160,13 @@ export default function GlossaryView({ glossary = [], onLookupTerm }) {
             className="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-bold transition-colors shrink-0"
           >
             {lookupLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <BookOpen className="w-3.5 h-3.5" />}
-            <span>{lookupLoading ? 'Explaining...' : `Explain "${trimmedSearch}"`}</span>
+            <span>
+              {lookupLoading
+                ? 'Explaining...'
+                : !isAuthenticated
+                  ? 'Log In / Sign Up to Explain'
+                  : `Explain "${trimmedSearch}"`}
+            </span>
           </button>
         </div>
       )}
@@ -167,7 +182,9 @@ export default function GlossaryView({ glossary = [], onLookupTerm }) {
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
             {trimmedSearch
-              ? 'Look it up right now to translate it into everyday plain English and save it to your dictionary.'
+              ? (!isAuthenticated
+                  ? 'Please log in or sign up to look up and save new words.'
+                  : 'Look it up right now to translate it into everyday plain English and save it to your dictionary.')
               : 'Switch categories or search any word above to get its plain-English meaning.'}
           </p>
           {onLookupTerm && trimmedSearch && (
@@ -178,7 +195,13 @@ export default function GlossaryView({ glossary = [], onLookupTerm }) {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-bold transition-colors"
             >
               {lookupLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
-              <span>{lookupLoading ? 'Translating to Plain English...' : `Get Plain English Meaning for "${trimmedSearch}"`}</span>
+              <span>
+                {lookupLoading
+                  ? 'Translating to Plain English...'
+                  : !isAuthenticated
+                    ? `Log In / Sign Up to Look Up "${trimmedSearch}"`
+                    : `Get Plain English Meaning for "${trimmedSearch}"`}
+              </span>
             </button>
           )}
         </div>

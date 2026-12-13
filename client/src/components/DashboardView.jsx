@@ -73,8 +73,9 @@ export default function DashboardView({
   recommendations,
   studentYear = 1,
   questions = [],
-  theme = 'light',
+  theme = 'dark',
   onNavigateTab,
+  onOpenQuickFinder,
   onOpenOnboarding,
   onOpenLogin,
   onToggleTask,
@@ -102,7 +103,7 @@ export default function DashboardView({
 
   const col = YEAR_COLORS[studentYear] || YEAR_COLORS[1];
   const glowSpec = YEAR_GLOW_SETTINGS[studentYear] || YEAR_GLOW_SETTINGS[1];
-  const cardBg = theme === 'dark' ? '#0f172a' : '#ffffff';
+  const cardBg = '#0a0a0a';
   const semesterFocus = recommendations?.semesterFocus;
   const goalActionPlans = recommendations?.goalActionPlans || [];
   const recommendedSkills = recommendations?.recommendedSkills || [];
@@ -190,7 +191,7 @@ export default function DashboardView({
         <BorderGlow
           className="dash-hero"
           animated={true}
-          backgroundColor="#0f172a"
+          backgroundColor="#0a0a0a"
           borderRadius={16}
           glowRadius={36}
           glowIntensity={1.1}
@@ -250,11 +251,11 @@ export default function DashboardView({
                 </button>
 
                 <button
-                  onClick={() => onNavigateTab('glossary')}
+                  onClick={() => (onOpenQuickFinder ? onOpenQuickFinder() : onNavigateTab('glossary'))}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700 transition-all hover:-translate-y-0.5 active:translate-y-0"
                 >
                   <BookOpen className="w-4 h-4 text-emerald-400" />
-                  <span>English Dictionary</span>
+                  <span>Quick Word Finder</span>
                 </button>
               </div>
             </div>
@@ -313,7 +314,7 @@ export default function DashboardView({
                     className="mt-3 w-full py-2 px-3 rounded-lg bg-slate-900 dark:bg-slate-800 hover:bg-emerald-700 dark:hover:bg-emerald-700 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5"
                   >
                     <LogIn className="w-3.5 h-3.5" />
-                    <span>Log in as Year {item.year}</span>
+                    <span>Start Year {item.year} Roadmap</span>
                   </button>
                 </div>
               );
@@ -406,7 +407,7 @@ export default function DashboardView({
         <BorderGlow
           className="dash-hero"
           animated={true}
-          backgroundColor="#0f172a"
+          backgroundColor="#0a0a0a"
           borderRadius={16}
           glowRadius={34}
           glowIntensity={1.1}
@@ -732,7 +733,7 @@ export default function DashboardView({
       <BorderGlow
         className="dash-hero"
         animated={true}
-        backgroundColor="#0f172a"
+        backgroundColor="#0a0a0a"
         borderRadius={16}
         glowRadius={36}
         glowIntensity={1.1}

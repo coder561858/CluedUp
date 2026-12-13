@@ -3,6 +3,12 @@ import { db } from '../services/db.js';
 import { generateRecommendations, getStudentYear, isPresetGoal } from '../services/recommendationEngine.js';
 import { generateAiGoalPlan, isAiConfigured } from '../services/aiGoalPlanner.js';
 import { explainWordInPlainEnglish } from '../services/aiDictionary.js';
+import {
+  getGoogleClientId,
+  verifyGoogleCredential,
+  createPendingGoogleToken,
+  verifyPendingGoogleToken
+} from '../services/googleAuth.js';
 
 const router = express.Router();
 
@@ -42,6 +48,59 @@ router.get('/auth/demo-users', async (req, res) => {
     res.json({ success: true, demoUsers });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+router.get('/auth/google/config', (req, res) => {
+  const clientId = getGoogleClientId();
+  res.json({
+    success: true,
+    enabled: Boolean(clientId),
+    clientId
+  });
+});
+
+router.post('/auth/google', async (req, res) => {
+  try {
+    const { credential, autoCreate = false } = req.body || {};
+    const googleUser = await verifyGoogleCredential(credential);
+
+    const existingUser = await db.loginWithGoogle(googleUser);
+    if (existingUser) {
+      return res.json({
+        success: true,
+        isNewUser: false,
+        needsOnboarding: false,
+        user: existingUser,
+        message: `${getIstGreeting()}, ${existingUser.name}!`
+      });
+    }
+
+    if (autoCreate) {
+      const createdUser = await db.register({
+        ...googleUser,
+        authProvider: 'google',
+        accountType: 'student'
+      });
+      return res.json({
+        success: true,
+        isNewUser: true,
+        needsOnboarding: false,
+        user: createdUser,
+        message: `${getIstGreeting()}, ${createdUser.name}! Your account is ready.`
+      });
+    }
+
+    const setupToken = createPendingGoogleToken(googleUser);
+    res.json({
+      success: true,
+      isNewUser: true,
+      needsOnboarding: true,
+      setupToken,
+      googleUser
+    });
+  } catch (err) {
+    res.status(err.status || 401).json({ success: false, message: err.message });
   }
 });
 
@@ -110,25 +169,39 @@ router.post('/auth/check-email', async (req, res) => {
 router.post('/auth/register', async (req, res) => {
   try {
     const payload = { ...req.body };
-    const isMentor = payload.accountType === 'mentor' || payload.role === 'mentor';
 
-    if (!isMentor) {
-      const email = String(payload.email || '').trim();
-      if (!email) {
-        return res.status(400).json({ success: false, message: 'Email address is required.' });
+    if (payload.googleSetupToken) {
+      let verifiedGoogle;
+      try {
+        verifiedGoogle = verifyPendingGoogleToken(payload.googleSetupToken);
+      } catch (tokenErr) {
+        return res.status(401).json({ success: false, message: tokenErr.message });
       }
-      if (!(await db.isEmailAvailable(email))) {
-        return res.status(400).json({ success: false, message: 'An account with this email already exists.' });
-      }
-      if (Array.isArray(payload.goals)) {
-        const { nextGoals, nextCustomGoalPlans } = await buildCustomGoalPlansForProfile(
-          payload.goals,
-          payload.customGoalPlans || {},
-          payload
-        );
-        payload.goals = nextGoals;
-        payload.customGoalPlans = nextCustomGoalPlans;
-      }
+      delete payload.googleSetupToken;
+      payload.googleId = verifiedGoogle.googleId;
+      payload.email = verifiedGoogle.email;
+      payload.avatarUrl = verifiedGoogle.avatarUrl || '';
+      payload.authProvider = 'google';
+      payload.name = String(payload.name || verifiedGoogle.name).trim();
+    }
+
+    const isMentor = payload.accountType === 'mentor' || payload.role === 'mentor';
+    const email = String(payload.email || '').trim();
+    if (!email) {
+      return res.status(400).json({ success: false, message: 'Email address is required.' });
+    }
+    if (!(await db.isEmailAvailable(email))) {
+      return res.status(400).json({ success: false, message: 'An account with this email already exists.' });
+    }
+
+    if (!isMentor && Array.isArray(payload.goals)) {
+      const { nextGoals, nextCustomGoalPlans } = await buildCustomGoalPlansForProfile(
+        payload.goals,
+        payload.customGoalPlans || {},
+        payload
+      );
+      payload.goals = nextGoals;
+      payload.customGoalPlans = nextCustomGoalPlans;
     }
 
     const user = await db.register(payload);
@@ -455,6 +528,15 @@ router.post('/glossary/lookup', async (req, res) => {
         term: existing,
         cached: true,
         glossary: await db.getGlossary()
+      });
+    }
+
+    const activeProfile = await db.getProfile();
+    if (!activeProfile) {
+      return res.status(401).json({
+        success: false,
+        requiresAuth: true,
+        message: 'Please log in or sign up to look up new words.'
       });
     }
 

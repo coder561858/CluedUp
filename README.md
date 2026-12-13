@@ -1,7 +1,4 @@
 # CluedUp
-
-**Demystifying College, Tech & Careers for College Students**
-
 CluedUp is a full-stack web platform built to bridge the guidance gap for students navigating college, tech, and careers. It delivers year-specific semester roadmaps, personalized goal action plans, curated scholarships and internships, verified mentor connections, a plain-English college & tech dictionary, and a safe community Q&A space.
 
 ---
@@ -16,6 +13,7 @@ CluedUp is a full-stack web platform built to bridge the guidance gap for studen
 ### Backend (`server/`)
 - **Node.js** + **Express 4** REST API (`http://localhost:5000`)
 - **MongoDB** + **Mongoose** (`cluedup` database — works with MongoDB Atlas or local MongoDB)
+- **Google Identity Services** + `google-auth-library` for Google Sign-In ID token verification
 - **AI Integrations (Optional):** Google **Gemini API** or **Groq API** for custom goal roadmap generation and live plain-English word lookups, with built-in deterministic fallbacks
 
 ---
@@ -28,7 +26,7 @@ CluedUp is a full-stack web platform built to bridge the guidance gap for studen
 - **Verified Mentors & Session Booking:** Browse verified mentors who have been in your shoes, request coffee chats/resume reviews, and receive mentor replies directly synced to your student profile (plus a dedicated Mentor Dashboard view).
 - **Plain-English College & Tech Dictionary:** Curated glossary of academic/tech jargon alongside live word/phrase lookup powered by the backend dictionary service and cached in MongoDB.
 - **Safe Q&A:** Ask questions without judgment, upvote helpful posts, and read answers from peers and verified mentors.
-- **1-Click Demo Accounts:** Quick-login profiles for Year 1–4 students and verified mentors, plus full student/mentor onboarding.
+- **Google Sign-In & Mentor Demo Account:** Authenticate with Google (automatically routing new students through Year/Major/Goal setup before saving), email/password, or a 1-click Verified Mentor demo profile, plus full student/mentor onboarding.
 
 ---
 
@@ -55,6 +53,7 @@ CluedUp is a full-stack web platform built to bridge the guidance gap for studen
     ├── data/                     # Seed catalogs (roadmaps, opportunities, mentors, glossary, questions)
     └── services/
         ├── db.js                 # MongoDB persistence & automatic startup seeding
+        ├── googleAuth.js         # Google ID token verification & onboarding tokens
         ├── recommendationEngine.js
         ├── aiClient.js
         ├── aiGoalPlanner.js
@@ -88,6 +87,11 @@ MONGODB_URI=mongodb://127.0.0.1:27017/cluedup
 # Optional database name override (defaults to cluedup if omitted from URI)
 # MONGODB_DB_NAME=cluedup
 
+# Optional Google Sign-In (Google Cloud OAuth 2.0 Web Client ID)
+# Add http://localhost and http://localhost:5173 under Authorized JavaScript origins
+GOOGLE_CLIENT_ID=
+# AUTH_SECRET=
+
 # Optional AI API Keys (for custom goal roadmaps & live dictionary lookup)
 GEMINI_API_KEY=
 # GEMINI_MODEL=gemini-3.8-flash
@@ -120,19 +124,12 @@ npm start        # Start Express server (serves client/dist/ if built)
 
 ---
 
-## Demo Accounts
+## Demo Account
 
-All built-in demo accounts use the password `password123` (or 1-click login from the **Demo Profiles** tab in the Login modal):
+A built-in verified mentor demo account is available using password `password123` (or 1-click login from the **Demo Profiles** tab in the Login modal); students can register via Google Sign-In or Email:
 
 | Role | Name | Email |
 | :--- | :--- | :--- |
-| Year 1 (Freshman) | Alex Rivera | `alex@firstgen.edu` |
-| Year 2 (Sophomore) | Marcus Chen | `marcus@firstgen.edu` |
-| Year 3 (Junior) | Ananya Sharma | `ananya@firstgen.edu` |
-| Year 4 (Senior) | Diego Rodriguez | `diego@firstgen.edu` |
-| Verified Mentor | Arjun Mehta | `arjun.mentor@firstgen.edu` |
-| Verified Mentor | Ananya Sharma | `ananya.mentor@firstgen.edu` |
-| Verified Mentor | Rohan Kulkarni | `rohan.mentor@firstgen.edu` |
 | Verified Mentor | Maya Patel | `maya@firstgen.edu` |
 
 ---
@@ -142,7 +139,7 @@ All built-in demo accounts use the password `password123` (or 1-click login from
 | Group | Endpoints |
 | :--- | :--- |
 | **Health** | `GET /api/health` |
-| **Auth** | `GET /api/auth/me`, `GET /api/auth/demo-users`, `POST /api/auth/login`, `POST /api/auth/check-email`, `POST /api/auth/register`, `POST /api/auth/logout` |
+| **Auth** | `GET /api/auth/me`, `GET /api/auth/demo-users`, `GET /api/auth/google/config`, `POST /api/auth/google`, `POST /api/auth/login`, `POST /api/auth/check-email`, `POST /api/auth/register`, `POST /api/auth/logout` |
 | **Profile & Goals** | `GET /api/profile`, `POST /api/profile`, `POST /api/profile/reset`, `POST /api/goals/regenerate`, `GET /api/recommendations` |
 | **Roadmaps & Tasks** | `GET /api/roadmaps`, `GET /api/roadmaps/:id`, `POST /api/tasks/toggle` |
 | **Opportunities** | `GET /api/opportunities`, `POST /api/opportunities/:id/bookmark` |
