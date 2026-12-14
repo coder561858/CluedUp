@@ -35,6 +35,7 @@ CluedUp is a full-stack web platform built to bridge the guidance gap for studen
 ```text
 .
 ├── package.json                  # Root dev/build/start scripts
+├── vercel.json                   # Vercel Services (client Vite + server Express) & rewrite config
 ├── scripts/dev.mjs               # Runs Express server + Vite client concurrently
 ├── client/                       # React + Vite frontend
 │   ├── index.html
@@ -45,14 +46,16 @@ CluedUp is a full-stack web platform built to bridge the guidance gap for studen
 │       ├── lib/utils.js
 │       └── components/           # Dashboard, Roadmap, Opportunities, Mentors, Dictionary, Q&A, Auth UI
 └── server/                       # Express + MongoDB backend
-    ├── server.js                 # App entry point, MongoDB startup & /api/health
+    ├── app.js                    # Shared Express application (routes, health, sessions)
+    ├── server.js                 # Local server entrypoint (db.init + app.listen)
     ├── .env.example              # Environment variable template
-    ├── config/database.js        # Mongoose connection & health helper
+    ├── config/database.js        # Mongoose connection pooling & DNS SRV fallback
     ├── models/index.js           # Mongoose schemas (User, AppState, Roadmap, Opportunity, Mentor, GlossaryTerm, Question)
     ├── routes/api.js             # REST API endpoints
     ├── data/                     # Seed catalogs (roadmaps, opportunities, mentors, glossary, questions)
     └── services/
         ├── db.js                 # MongoDB persistence & automatic startup seeding
+        ├── sessionContext.js     # Signed HttpOnly cookie session isolation
         ├── googleAuth.js         # Google ID token verification & onboarding tokens
         ├── recommendationEngine.js
         ├── aiClient.js
@@ -145,3 +148,18 @@ A built-in verified mentor demo account is available using password `password123
 | **Opportunities** | `GET /api/opportunities`, `POST /api/opportunities/:id/bookmark` |
 | **Mentors** | `GET /api/mentors`, `POST /api/mentors/book`, `POST /api/mentors/sessions/:id/reply` |
 | **Dictionary & Q&A** | `GET /api/glossary`, `POST /api/glossary/lookup`, `GET /api/questions`, `POST /api/questions`, `POST /api/questions/:id/upvote`, `POST /api/questions/:id/answer` |
+
+---
+
+## Deploying on Vercel
+
+CluedUp is preconfigured for **Vercel Services** (`client` Vite frontend + `server` Express API) via [vercel.json](vercel.json), [server/server.js](server/server.js), and [server/app.js](server/app.js).
+
+1. **Push your repository to GitHub** and import it into Vercel (`https://vercel.com/new`).
+2. **Add Environment Variables** in Vercel (**Project → Settings → Environment Variables**):
+   - `MONGODB_URI` — your MongoDB Atlas connection string
+   - `GOOGLE_CLIENT_ID` — your Google Cloud OAuth 2.0 Web Client ID (optional, for Google Sign-In)
+   - `GEMINI_API_KEY` — your Gemini API key (optional, for custom goal roadmaps & live word lookups)
+   - `AUTH_SECRET` — any random long secret string used to sign session & onboarding cookies
+3. **MongoDB Atlas Network Access:** Ensure `0.0.0.0/0` (*Allow Access From Anywhere*) is enabled in Atlas so Vercel serverless functions can connect.
+4. **Google Cloud Authorized Origins:** After Vercel deploys your site (e.g. `https://cluedup.vercel.app`), add that `https://...vercel.app` URL under **Authorized JavaScript origins** in Google Cloud Console.

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { connectDatabase } from '../config/database.js';
+import { getSessionContext } from './sessionContext.js';
 import {
   UserModel,
   AppStateModel,
@@ -267,9 +268,32 @@ async function seedDatabase() {
 }
 
 async function getActiveUserDoc() {
+  const ctx = getSessionContext();
+  if (ctx?.hasSessionCookie) {
+    if (!ctx.userId) return null;
+    return UserModel.findOne({ id: ctx.userId }).lean();
+  }
+  if (ctx?.statelessDefaultGuest) {
+    return null;
+  }
   const state = await AppStateModel.findOne({ key: 'activeSession' }).lean();
   if (!state?.currentUserId) return null;
   return UserModel.findOne({ id: state.currentUserId }).lean();
+}
+
+async function setActiveUserId(userId) {
+  const ctx = getSessionContext();
+  if (ctx) {
+    ctx.setUser(userId || null);
+    if (ctx.hasSessionCookie || ctx.statelessDefaultGuest) {
+      return;
+    }
+  }
+  await AppStateModel.findOneAndUpdate(
+    { key: 'activeSession' },
+    { $set: { currentUserId: userId || null } },
+    { upsert: true }
+  );
 }
 
 export const db = {
@@ -333,11 +357,7 @@ export const db = {
     if (!user) {
       throw new Error('User not found. Try one of the quick 1-click demo accounts or register.');
     }
-    await AppStateModel.findOneAndUpdate(
-      { key: 'activeSession' },
-      { $set: { currentUserId: user.id } },
-      { upsert: true }
-    );
+    await setActiveUserId(user.id);
     return user.profile;
   },
 
@@ -373,11 +393,7 @@ export const db = {
       }
     );
 
-    await AppStateModel.findOneAndUpdate(
-      { key: 'activeSession' },
-      { $set: { currentUserId: user.id } },
-      { upsert: true }
-    );
+    await setActiveUserId(user.id);
 
     return updatedProfile;
   },
@@ -509,20 +525,12 @@ export const db = {
       profile: newProfile
     });
 
-    await AppStateModel.findOneAndUpdate(
-      { key: 'activeSession' },
-      { $set: { currentUserId: newId } },
-      { upsert: true }
-    );
+    await setActiveUserId(newId);
     return newProfile;
   },
 
   logout: async () => {
-    await AppStateModel.findOneAndUpdate(
-      { key: 'activeSession' },
-      { $set: { currentUserId: null } },
-      { upsert: true }
-    );
+    await setActiveUserId(null);
     return true;
   },
 
