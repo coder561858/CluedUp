@@ -851,7 +851,7 @@ const GOAL_STEP_PLANS = {
         linkedTaskId: 'task-alumni-outreach',
         actionTab: 'roadmaps',
         actionLabel: 'Open Referral Guide'
-      },,
+      },
       {
         stepNumber: 4,
         phase: 'Then Finish',
@@ -1180,7 +1180,7 @@ export function isPresetGoal(goalText = '') {
 function attachCustomStepIds(plan, goalText) {
   return {
     ...plan,
-    steps: (plan.steps || []).map((step, idx) => ({
+    steps: (plan.steps || []).filter(Boolean).map((step, idx) => ({
       ...step,
       linkedTaskId: step.linkedTaskId || buildCustomStepTaskId(goalText, step.stepNumber || idx + 1)
     }))
@@ -1198,7 +1198,7 @@ export function generateGoalActionPlans(goals = [], studentYear = 1, customGoalP
       return {
         goal,
         summary: presetPlan.summary,
-        steps: presetPlan.steps,
+        steps: (presetPlan.steps || []).filter(Boolean),
         isCustom: false,
         isAiGenerated: false
       };

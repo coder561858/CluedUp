@@ -2,6 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Info } from 'lucide-react';
 
 let gsiLoadPromise = null;
+let initializedGoogleClientId = null;
+let activeCredentialCallback = null;
+let activeErrorCallback = null;
 
 function loadGoogleIdentityScript() {
   if (typeof window === 'undefined') return Promise.resolve(null);
@@ -11,13 +14,21 @@ function loadGoogleIdentityScript() {
   gsiLoadPromise = new Promise((resolve, reject) => {
     const existing = document.querySelector('script[src*="accounts.google.com/gsi/client"]');
     const script = existing || document.createElement('script');
+    let settled = false;
+    let loadTimer = null;
 
     const cleanup = () => {
+      if (loadTimer) {
+        clearTimeout(loadTimer);
+        loadTimer = null;
+      }
       script.removeEventListener('load', onLoad);
       script.removeEventListener('error', onError);
     };
 
     const onLoad = () => {
+      if (settled) return;
+      settled = true;
       cleanup();
       if (window.google?.accounts?.id) {
         resolve(window.google);
@@ -28,6 +39,8 @@ function loadGoogleIdentityScript() {
     };
 
     const onError = () => {
+      if (settled) return;
+      settled = true;
       cleanup();
       gsiLoadPromise = null;
       reject(new Error('Could not load Google Sign-In script. Check internet connectivity.'));
@@ -36,14 +49,25 @@ function loadGoogleIdentityScript() {
     script.addEventListener('load', onLoad);
     script.addEventListener('error', onError);
 
+    loadTimer = setTimeout(() => {
+      if (settled) return;
+      if (window.google?.accounts?.id) {
+        onLoad();
+        return;
+      }
+      settled = true;
+      cleanup();
+      gsiLoadPromise = null;
+      reject(new Error('Google Sign-In script timed out. Please try again.'));
+    }, 8000);
+
     if (!existing) {
       script.src = 'https://accounts.google.com/gsi/client';
       script.async = true;
       script.defer = true;
       document.head.appendChild(script);
     } else if (window.google?.accounts?.id) {
-      cleanup();
-      resolve(window.google);
+      onLoad();
     }
   });
 
@@ -92,34 +116,43 @@ export default function GoogleSignInButton({
   const isActive = Boolean(enabled && clientId);
 
   useEffect(() => {
-    if (!isActive || typeof window === 'undefined' || !containerRef.current) return undefined;
+    const container = containerRef.current;
+    if (!isActive || typeof window === 'undefined' || !container) return undefined;
 
     let cancelled = false;
     setScriptFailed(false);
 
+    const handleCredential = (cred) => credentialHandlerRef.current?.(cred);
+    const handleError = (msg) => errorHandlerRef.current?.(msg);
+    activeCredentialCallback = handleCredential;
+    activeErrorCallback = handleError;
+
     loadGoogleIdentityScript()
       .then((google) => {
-        if (cancelled || !google?.accounts?.id || !containerRef.current) return;
+        if (cancelled || !google?.accounts?.id || !container.isConnected) return;
 
-        const width = Math.min(Math.max(containerRef.current.offsetWidth || 380, 240), 400);
+        const width = Math.min(Math.max(container.offsetWidth || 380, 240), 400);
 
-        google.accounts.id.initialize({
-          client_id: clientId,
-          callback: async (response) => {
-            if (!response?.credential) {
-              errorHandlerRef.current?.('Google Sign-In did not return a credential.');
-              return;
+        if (initializedGoogleClientId !== clientId) {
+          google.accounts.id.initialize({
+            client_id: clientId,
+            callback: async (response) => {
+              if (!response?.credential) {
+                activeErrorCallback?.('Google Sign-In did not return a credential.');
+                return;
+              }
+              try {
+                await activeCredentialCallback?.(response.credential);
+              } catch (err) {
+                activeErrorCallback?.(err?.message || 'Google Sign-In failed.');
+              }
             }
-            try {
-              await credentialHandlerRef.current?.(response.credential);
-            } catch (err) {
-              errorHandlerRef.current?.(err?.message || 'Google Sign-In failed.');
-            }
-          }
-        });
+          });
+          initializedGoogleClientId = clientId;
+        }
 
-        containerRef.current.innerHTML = '';
-        google.accounts.id.renderButton(containerRef.current, {
+        container.innerHTML = '';
+        google.accounts.id.renderButton(container, {
           type: 'standard',
           theme: 'outline',
           size: 'large',
@@ -138,6 +171,18 @@ export default function GoogleSignInButton({
 
     return () => {
       cancelled = true;
+      if (activeCredentialCallback === handleCredential) {
+        activeCredentialCallback = null;
+      }
+      if (activeErrorCallback === handleError) {
+        activeErrorCallback = null;
+      }
+      try {
+        // Clear GIS-injected iframe DOM before React unmounts the modal container
+        container.innerHTML = '';
+      } catch {
+        // ignore DOM cleanup errors
+      }
     };
   }, [clientId, isActive, text]);
 
@@ -164,7 +209,7 @@ export default function GoogleSignInButton({
   }
 
   return (
-    <div className={disabled ? 'opacity-60 pointer-events-none' : ''}>
+    <div translate="no" className={disabled ? 'opacity-60 pointer-events-none' : ''}>
       <div className="w-full rounded-xl bg-slate-800/40 border border-slate-700/80 hover:border-slate-600 transition-colors px-4 py-3 flex items-center justify-center">
         <div
           ref={containerRef}

@@ -21,6 +21,7 @@ app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use((req, res, next) => {
   res.setHeader('Referrer-Policy', 'no-referrer-when-downgrade');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   next();
 });
 app.use(createSessionMiddleware());

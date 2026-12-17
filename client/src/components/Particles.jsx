@@ -389,6 +389,9 @@ const Particles = ({
     const lineBuffer = gl.createBuffer();
     const lineData = new Float32Array(MAX_LINES * 8);
     const lineVao = gl.createVertexArray();
+    if (!corners || !positionBuffer || !randomBuffer || !colorBuffer || !dotVao || !lineBuffer || !lineVao) {
+      return undefined;
+    }
     gl.bindVertexArray(lineVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, corners);
     gl.enableVertexAttribArray(0);
@@ -427,7 +430,7 @@ const Particles = ({
       return linear.map(v => Math.pow(v * depth, 1 / 2.2));
     };
 
-    const view = { width: 1, height: 1, ratio: 1 };
+    const view = { width: 1, height: 1, ratio: 1, rect: null };
     const pointer = { x: 0, y: 0, sx: 0, sy: 0, nx: 0, ny: 0, inside: false, active: 0 };
     const state = {
       clock: 0,
@@ -651,9 +654,13 @@ const Particles = ({
       return lineCount;
     };
 
+    let contextLost = false;
+
     const render = () => {
-      const s = settingsRef.current;
-      rebuild(s);
+      if (contextLost || gl.isContextLost() || canvas.width <= 0 || canvas.height <= 0) return;
+      try {
+        const s = settingsRef.current;
+        rebuild(s);
       const matrix = rotationOf(s);
       const [ox, oy, oz] = offsetOf();
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -711,13 +718,20 @@ const Particles = ({
       gl.uniform1f(u.uSoft, s.soft ? 0.2 : 0);
       gl.uniform1f(u.uShimmer, s.lightMode ? 0 : 1);
       gl.uniform1f(u.uOpacity, s.opacity);
-      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, cloud.count);
-      gl.bindVertexArray(null);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, cloud.count);
+        gl.bindVertexArray(null);
+      } catch {
+        // Ignore transient WebGL state errors while tab/context is hidden or lost
+      }
     };
 
     const frame = now => {
       raf = 0;
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || contextLost || gl.isContextLost()) return;
+      if (last && now - last < 14.5) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
       last = now;
@@ -755,16 +769,38 @@ const Particles = ({
     };
 
     const wake = () => {
-      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
+      if (!raf && visible && !document.hidden && !contextLost && !gl.isContextLost()) {
+        raf = requestAnimationFrame(frame);
+      }
     };
 
+    const handleContextLost = event => {
+      event.preventDefault();
+      contextLost = true;
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    const handleContextRestored = () => {
+      contextLost = gl.isContextLost();
+      if (!contextLost) {
+        last = 0;
+        wake();
+      }
+    };
+
+    canvas.addEventListener('webglcontextlost', handleContextLost);
+    canvas.addEventListener('webglcontextrestored', handleContextRestored);
+
     const resize = () => {
+      if (contextLost || gl.isContextLost()) return;
       const s = settingsRef.current;
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      const ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 1.5);
       view.width = width;
       view.height = height;
+      view.rect = container.getBoundingClientRect();
       canvas.width = Math.max(1, Math.round(width * ratio));
       canvas.height = Math.max(1, Math.round(height * ratio));
       view.ratio = canvas.width / width;
@@ -773,7 +809,7 @@ const Particles = ({
     };
 
     const locate = event => {
-      const rect = container.getBoundingClientRect();
+      const rect = view.rect || (view.rect = container.getBoundingClientRect());
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
       const wasInside = pointer.inside;
@@ -825,10 +861,15 @@ const Particles = ({
       }
     });
     intersection.observe(container);
+    const onScroll = () => {
+      view.rect = null;
+    };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('pointerup', onPointerUp, { passive: true });
     window.addEventListener('pointercancel', onPointerUp, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
     resize();
@@ -854,14 +895,23 @@ const Particles = ({
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
+      window.removeEventListener('scroll', onScroll);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibility);
-      gl.deleteProgram(dots.program);
-      gl.deleteProgram(lines.program);
-      [corners, positionBuffer, randomBuffer, colorBuffer, lineBuffer].forEach(buffer => gl.deleteBuffer(buffer));
-      gl.deleteVertexArray(dotVao);
-      gl.deleteVertexArray(lineVao);
-      if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
+      canvas.removeEventListener('webglcontextlost', handleContextLost);
+      canvas.removeEventListener('webglcontextrestored', handleContextRestored);
+      try {
+        if (!gl.isContextLost()) {
+          gl.deleteProgram(dots.program);
+          gl.deleteProgram(lines.program);
+          [corners, positionBuffer, randomBuffer, colorBuffer, lineBuffer].forEach(buffer => gl.deleteBuffer(buffer));
+          gl.deleteVertexArray(dotVao);
+          gl.deleteVertexArray(lineVao);
+          if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
+        }
+      } catch {
+        // Ignore cleanup errors if browser already reclaimed WebGL context
+      }
     };
   }, []);
 

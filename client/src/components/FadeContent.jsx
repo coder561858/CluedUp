@@ -191,7 +191,9 @@ const FadeContent = ({
     let masks = [];
     let follow = null;
 
-    const ctx = gsap.context(() => {
+    let ctx = null;
+    try {
+      ctx = gsap.context(() => {
       const targets = stagger > 0 && el.children.length ? Array.from(el.children) : [el];
       gsap.set(el, { visibility: 'visible' });
 
@@ -342,11 +344,19 @@ const FadeContent = ({
         onLeaveBack: once ? undefined : () => tl.reverse()
       });
     }, el);
+    } catch {
+      if (el?.style) el.style.visibility = 'visible';
+      callbacksRef.current.onComplete?.();
+    }
 
     return () => {
-      follow?.kill();
-      ctx.revert();
-      masks.forEach(mask => mask.remove());
+      try {
+        follow?.kill();
+        ctx?.revert();
+        masks.forEach(mask => mask.remove());
+      } catch {
+        // Ignore cleanup errors if element unmounted during auth transition
+      }
     };
   }, [
     container,

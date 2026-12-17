@@ -313,44 +313,51 @@ const SplitText = ({
         if (liveRef.current.trigger === 'click') cycle();
       };
 
-      const splitInstance = new GSAPSplitText(el, {
-        type: splitType,
-        smartWrap: true,
-        autoSplit: splitType === 'lines',
-        mask: mask ? unit : undefined,
-        linesClass: 'split-line',
-        wordsClass: 'split-word',
-        charsClass: 'split-char',
-        reduceWhiteSpace: false,
-        onSplit: self => {
-          pieces = [self[unit], self.chars, self.words, self.lines].find(list => list.length) || [];
-          movers = mask && self.masks?.length === pieces.length ? self.masks : pieces;
-          order = gsap.utils.distribute({ each: delay / 1000, from: staggerFrom });
-          centers = null;
-          springs.length = 0;
-          kicks.length = 0;
-          if (busy && busy !== intro) {
-            busy.kill();
-            busy = null;
-          }
-          if (revealed) return undefined;
-          intro = reveal(true, {
-            scrollTrigger:
-              trigger === 'load'
-                ? undefined
-                : { trigger: el, start, once: true, fastScrollEnd: true, anticipatePin: 0.4 },
-            onComplete: () => {
-              revealed = true;
-              intro = null;
+      let splitInstance = null;
+      try {
+        splitInstance = new GSAPSplitText(el, {
+          type: splitType,
+          smartWrap: true,
+          autoSplit: splitType === 'lines',
+          mask: mask ? unit : undefined,
+          linesClass: 'split-line',
+          wordsClass: 'split-word',
+          charsClass: 'split-char',
+          reduceWhiteSpace: false,
+          onSplit: self => {
+            pieces = [self[unit], self.chars, self.words, self.lines].find(list => list?.length) || [];
+            movers = mask && self.masks?.length === pieces.length ? self.masks : pieces;
+            order = gsap.utils.distribute({ each: delay / 1000, from: staggerFrom });
+            centers = null;
+            springs.length = 0;
+            kicks.length = 0;
+            if (busy && busy !== intro) {
+              busy.kill();
               busy = null;
-              finish();
-              queue();
             }
-          });
-          busy = intro;
-          return intro;
-        }
-      });
+            if (revealed) return undefined;
+            intro = reveal(true, {
+              scrollTrigger:
+                trigger === 'load'
+                  ? undefined
+                  : { trigger: el, start, once: true, fastScrollEnd: true, anticipatePin: 0.4 },
+              onComplete: () => {
+                revealed = true;
+                intro = null;
+                busy = null;
+                finish();
+                queue();
+              }
+            });
+            busy = intro;
+            return intro;
+          }
+        });
+      } catch {
+        setReady(true);
+        finish();
+        return undefined;
+      }
       setReady(true);
       if (revealed) queue();
 
@@ -368,12 +375,16 @@ const SplitText = ({
         el.removeEventListener('pointerleave', onLeave);
         el.removeEventListener('click', onClick);
         movers.forEach(node => {
-          node.style.translate = '';
+          if (node?.style) node.style.translate = '';
         });
-        ScrollTrigger.getAll().forEach(st => {
-          if (st.trigger === el) st.kill();
-        });
-        splitInstance.revert();
+        try {
+          ScrollTrigger.getAll().forEach(st => {
+            if (st.trigger === el) st.kill();
+          });
+          splitInstance?.revert();
+        } catch {
+          // Ignore revert errors if DOM nodes were already torn down during route/auth transitions
+        }
       };
     },
     {

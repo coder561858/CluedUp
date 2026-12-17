@@ -11,6 +11,7 @@ import CommunityQAView from './components/CommunityQAView.jsx';
 import BookMentorModal from './components/BookMentorModal.jsx';
 import ShapeGrid from './components/ShapeGrid.jsx';
 import FadeContent from './components/FadeContent.jsx';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { fetchJson, readJsonResponse } from './lib/utils.js';
 import { Compass, HelpCircle, BookOpen, Search, X, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
 
@@ -160,20 +161,37 @@ export default function App() {
     }
   };
 
+  // Prevent benign cross-origin Google OAuth popup warnings from bubbling uncaught
+  useEffect(() => {
+    const handleGlobalError = (event) => {
+      const msg = String(event?.message || '');
+      if (msg.includes('Cross-Origin-Opener-Policy')) {
+        event.preventDefault();
+      }
+    };
+    window.addEventListener('error', handleGlobalError);
+    return () => window.removeEventListener('error', handleGlobalError);
+  }, []);
+
   useEffect(() => {
     loadAllData();
   }, []);
 
   const refreshAuthenticatedData = async (nextUser, { resetToDashboard = false } = {}) => {
-    setIsBackendOffline(false);
-    setProfile(nextUser);
+    const safeFetchJson = (url) =>
+      fetch(url)
+        .then(readJsonResponse)
+        .catch(() => ({ success: false }));
+
     const [recRes, roadRes, oppRes, mentorsRes, demoRes] = await Promise.all([
-      fetch('/api/recommendations').then(readJsonResponse),
-      fetch('/api/roadmaps').then(readJsonResponse),
-      fetch('/api/opportunities').then(readJsonResponse),
-      fetch('/api/mentors').then(readJsonResponse),
-      fetch('/api/auth/demo-users').then(readJsonResponse)
+      safeFetchJson('/api/recommendations'),
+      safeFetchJson('/api/roadmaps'),
+      safeFetchJson('/api/opportunities'),
+      safeFetchJson('/api/mentors'),
+      safeFetchJson('/api/auth/demo-users')
     ]);
+
+    setIsBackendOffline(false);
     if (recRes.success) setRecommendations(recRes.recommendations);
     if (roadRes.success) {
       setRoadmaps(roadRes.roadmaps || []);
@@ -183,6 +201,7 @@ export default function App() {
     if (oppRes.success) setOpportunities(oppRes.opportunities || []);
     if (mentorsRes.success) setMentors(mentorsRes.mentors || []);
     if (demoRes.success) setDemoUsers(demoRes.demoUsers || []);
+    setProfile(nextUser);
     if (resetToDashboard || (nextUser?.role === 'mentor' && !['dashboard', 'community'].includes(activeTab))) {
       setActiveTab('dashboard');
     }
@@ -527,22 +546,26 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col font-sans text-slate-100 relative">
-      {/* Interactive animated Squares grid background */}
+      {/* Interactive animated matrix grid background */}
       <div className="pointer-events-none fixed inset-0 z-0">
-        <ShapeGrid
-          shape="square"
-          cellSize={44}
-          lineWidth={1}
-          direction="diagonal"
-          speed={0.4}
-          lineColor="#1c1c1c"
-          hoverColor="#10b981"
-          hoverFillColor="#10b981"
-          fillOpacity={0.16}
-          glow={0.25}
-          fade={0.5}
-          opacity={0.65}
-        />
+        <ErrorBoundary fallback={null}>
+          <ShapeGrid
+            shape="square"
+            cellSize={44}
+            lineWidth={1}
+            direction="diagonal"
+            speed={0.35}
+            lineColor="#234235"
+            hoverColor="#34d399"
+            hoverFillColor="#10b981"
+            fillOpacity={0.26}
+            twinkle={0.45}
+            glow={0.35}
+            fade={0.18}
+            opacity={0.9}
+            dpr={1.25}
+          />
+        </ErrorBoundary>
       </div>
 
       {/* Top Navbar */}
@@ -580,7 +603,7 @@ export default function App() {
 
       {/* Logged Out Notice Banner if guest */}
       {!profile && (
-        <div className="relative z-10 bg-slate-900 dark:bg-slate-900 text-white px-4 py-3 border-b border-slate-800">
+        <div className="relative z-10 bg-slate-900/90 text-white px-4 py-3 border-b border-slate-800">
           <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-xs text-center">
             <Compass className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>
@@ -600,13 +623,17 @@ export default function App() {
             </p>
           </div>
         ) : (
-          <>
+          <ErrorBoundary onReset={() => setActiveTab('dashboard')}>
             {effectiveTab === 'dashboard' && (
               <DashboardView
                 profile={profile}
                 recommendations={recommendations}
                 studentYear={studentYear}
                 questions={questions}
+                opportunities={opportunities}
+                mentors={mentors}
+                glossary={glossary}
+                roadmapCount={allRoadmaps.length || 4}
                 theme="dark"
                 onNavigateTab={setActiveTab}
                 onOpenQuickFinder={() => setIsQuickDecoderOpen(true)}
@@ -628,7 +655,7 @@ export default function App() {
             )}
 
             {effectiveTab !== 'dashboard' && (
-              <FadeContent key={effectiveTab} trigger="mount" blur={4} duration={0.45} ease="power2.out">
+              <FadeContent key={effectiveTab} trigger="mount" blur={false} duration={0.35} ease="power2.out">
                 {!isMentor && effectiveTab === 'roadmaps' && (
                   <RoadmapView
                     roadmaps={roadmaps}
@@ -690,7 +717,7 @@ export default function App() {
                 )}
               </FadeContent>
             )}
-          </>
+          </ErrorBoundary>
         )}
       </main>
 
@@ -853,7 +880,7 @@ export default function App() {
       />
 
       {/* Footer */}
-      <footer className="relative z-10 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 mt-12 text-center text-xs text-slate-500 dark:text-slate-400">
+      <footer className="relative z-10 bg-slate-900/90 border-t border-slate-800 py-8 mt-12 text-center text-xs text-slate-400">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
           <p className="font-semibold text-slate-700 dark:text-slate-300">
             CluedUp • Empowering Next-Gen College Students in Tech &amp; Careers

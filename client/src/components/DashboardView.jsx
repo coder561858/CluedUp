@@ -5,15 +5,16 @@ import SplitText from '@/components/SplitText';
 import Particles from '@/components/Particles';
 import FadeContent from '@/components/FadeContent';
 import BorderGlow from '@/components/BorderGlow';
+import LoggedOutLanding from '@/components/LoggedOutLanding';
 import { getIstGreeting } from '@/lib/utils';
 import {
   Compass, ArrowRight, ShieldCheck,
   Award, Users, Clock, ExternalLink, ChevronRight,
-  Flame, Zap, LogIn,
+  Flame, Zap,
   BookOpen, Star, MessageSquare,
   Target, CheckCircle2, ListChecks,
   Send, Reply, Calendar,
-  RefreshCw, Loader2, GraduationCap, Code2, Briefcase, Lightbulb
+  RefreshCw, Loader2, GraduationCap, Lightbulb
 } from 'lucide-react';
 
 gsap.registerPlugin(useGSAP);
@@ -73,6 +74,10 @@ export default function DashboardView({
   recommendations,
   studentYear = 1,
   questions = [],
+  opportunities = [],
+  mentors = [],
+  glossary = [],
+  roadmapCount = 4,
   theme = 'dark',
   onNavigateTab,
   onOpenQuickFinder,
@@ -182,215 +187,21 @@ export default function DashboardView({
   );
 
   // ══════════════════════════════════════════════════════════════
-  // LOGGED-OUT VIEW: Clean, human landing page
+  // LOGGED-OUT VIEW: Scrollable, interactive landing showcase
   // ══════════════════════════════════════════════════════════════
   if (!profile) {
     return (
-      <div ref={containerRef} className="space-y-8">
-        {/* Hero Banner */}
-        <BorderGlow
-          className="dash-hero"
-          animated={true}
-          backgroundColor="#0a0a0a"
-          borderRadius={16}
-          glowRadius={36}
-          glowIntensity={1.1}
-          edgeSensitivity={18}
-          colors={['#10b981', '#14b8a6', '#38bdf8']}
-          glowColor="160 84 45"
-        >
-          <div className="relative overflow-hidden text-white p-8 sm:p-10">
-            <div className="pointer-events-none absolute inset-0">
-              <Particles
-                particleColors={['#10b981', '#14b8a6', '#38bdf8', '#e2e8f0']}
-                particleCount={130}
-                particleSpread={10}
-                speed={0.35}
-                particleBaseSize={85}
-                moveParticlesOnHover={true}
-                particleHoverFactor={1}
-                hoverEffect="parallax"
-                alphaParticles={true}
-                connections={true}
-                connectionDistance={95}
-                glow={0.5}
-                twinkle={0.35}
-                opacity={0.6}
-              />
-            </div>
-            <div className="relative z-10 max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 text-emerald-400 text-xs font-semibold border border-slate-700">
-                <Compass className="w-3.5 h-3.5" />
-                <span>Built for the Next-Gen College students</span>
-              </div>
-
-              <SplitText
-                text="College & Career Guidance with Zero Assumed Knowledge."
-                tag="h1"
-                className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-white"
-                textAlign="left"
-                splitType="words"
-                effect="blur"
-                hoverEffect="lift"
-                trigger="load"
-                delay={55}
-                duration={0.75}
-              />
-
-              <p className="text-slate-300 text-sm leading-relaxed max-w-2xl">
-                Not sure how to kickstart your college journey? We bridge the guidance gap with personalized roadmaps, scholarship opportunities, simplified career insights, and mentors who have been in your shoes.
-              </p>
-
-              <div className="pt-2 flex flex-wrap gap-3">
-                <button
-                  onClick={onOpenLogin}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0"
-                >
-                  <LogIn className="w-4 h-4" />
-                  <span>Log In or Pick Your Year</span>
-                </button>
-
-                <button
-                  onClick={() => (onOpenQuickFinder ? onOpenQuickFinder() : onNavigateTab('glossary'))}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700 transition-all hover:-translate-y-0.5 active:translate-y-0"
-                >
-                  <BookOpen className="w-4 h-4 text-emerald-400" />
-                  <span>Quick Word Finder</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </BorderGlow>
-
-        {/* 1-Click Year Selection Cards */}
-        <div className="space-y-3">
-          <div>
-            <SplitText
-              text="Pick Your College Year"
-              tag="h2"
-              className="text-lg font-bold text-slate-900 dark:text-white"
-              textAlign="left"
-              splitType="words"
-              effect="fade"
-              trigger="view"
-              delay={45}
-              duration={0.5}
-            />
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Each year has its own roadmap, skills, and opportunities — select your stage to begin:
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { year: 1, Icon: Compass, focus: 'Foundations & Setup', desc: 'Build 1 real project, learn Git with zero fear, master office hours.', color: 'border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300' },
-              { year: 2, Icon: Code2, focus: 'Full-Stack & Projects', desc: 'Build full-stack CRUD apps (React + Node), 1st open source PR, apply early.', color: 'border-blue-200 dark:border-blue-800/60 bg-blue-50/50 dark:bg-blue-950/20 text-blue-800 dark:text-blue-300' },
-              { year: 3, Icon: Briefcase, focus: 'SWE Internships & Mocks', desc: 'Master technical interview patterns, capstone projects, alumni referrals.', color: 'border-teal-200 dark:border-teal-800/60 bg-teal-50/50 dark:bg-teal-950/20 text-teal-800 dark:text-teal-300' },
-              { year: 4, Icon: GraduationCap, focus: 'New Grad & Career Launch', desc: '30-company target list, evaluate full-time offers, mentor younger students.', color: 'border-amber-200 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300' },
-            ].map((item) => {
-              const YearIcon = item.Icon;
-              return (
-                <div
-                  key={item.year}
-                  className={`dash-stagger p-4 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between ${item.color} shadow-xs`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <YearIcon className="w-5 h-5" />
-                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-current shadow-xs">
-                        Year {item.year}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                      {item.focus}
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={() => onOpenLogin && onOpenLogin()}
-                    className="mt-3 w-full py-2 px-3 rounded-lg bg-slate-900 dark:bg-slate-800 hover:bg-emerald-700 dark:hover:bg-emerald-700 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5"
-                  >
-                    <LogIn className="w-3.5 h-3.5" />
-                    <span>Start Year {item.year} Roadmap</span>
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 3 Core Pillars */}
-        <FadeContent
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2"
-          blur={6}
-          duration={0.65}
-          stagger={0.1}
-          trigger="scroll"
-          threshold={0.12}
-        >
-          <BorderGlow
-            backgroundColor={cardBg}
-            borderRadius={12}
-            glowRadius={28}
-            edgeSensitivity={18}
-            colors={['#10b981', '#14b8a6', '#34d399']}
-            glowColor="160 84 45"
-            className="transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            <div className="p-5 space-y-1.5 h-full">
-              <div className="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold border border-emerald-200 dark:border-emerald-800">
-                <Compass className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">4-Year College Roadmaps</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Step-by-step milestones broken down semester by semester. Exactly what to focus on and what to safely ignore.
-              </p>
-            </div>
-          </BorderGlow>
-
-          <BorderGlow
-            backgroundColor={cardBg}
-            borderRadius={12}
-            glowRadius={28}
-            edgeSensitivity={18}
-            colors={['#3b82f6', '#0ea5e9', '#14b8a6']}
-            glowColor="217 88 55"
-            className="transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            <div className="p-5 space-y-1.5 h-full">
-              <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold border border-blue-200 dark:border-blue-800">
-                <BookOpen className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">English Dictionary</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Confusing terms ("Pull Request", "LeetCode", "Office Hours", "Stipend") translated into clear everyday language.
-              </p>
-            </div>
-          </BorderGlow>
-
-          <BorderGlow
-            backgroundColor={cardBg}
-            borderRadius={12}
-            glowRadius={28}
-            edgeSensitivity={18}
-            colors={['#14b8a6', '#10b981', '#38bdf8']}
-            glowColor="173 80 42"
-            className="transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            <div className="p-5 space-y-1.5 h-full">
-              <div className="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center font-bold border border-teal-200 dark:border-teal-800">
-                <Users className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">First-Gen Mentors</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Connect with verified seniors and alumni who didn't have industry connections either.
-              </p>
-            </div>
-          </BorderGlow>
-        </FadeContent>
+      <div ref={containerRef}>
+        <LoggedOutLanding
+          opportunities={opportunities}
+          mentors={mentors}
+          glossary={glossary}
+          questions={questions}
+          roadmapCount={roadmapCount}
+          onNavigateTab={onNavigateTab}
+          onOpenQuickFinder={onOpenQuickFinder}
+          onOpenLogin={onOpenLogin}
+        />
       </div>
     );
   }
@@ -419,7 +230,7 @@ export default function DashboardView({
             <div className="pointer-events-none absolute inset-0">
               <Particles
                 particleColors={['#10b981', '#34d399', '#2dd4bf', '#e2e8f0']}
-                particleCount={110}
+                particleCount={75}
                 particleSpread={10}
                 speed={0.35}
                 particleBaseSize={80}
@@ -428,10 +239,11 @@ export default function DashboardView({
                 hoverEffect="parallax"
                 alphaParticles={true}
                 connections={true}
-                connectionDistance={95}
-                glow={0.5}
+                connectionDistance={85}
+                glow={0.45}
                 twinkle={0.35}
                 opacity={0.55}
+                pixelRatio={1.25}
               />
             </div>
             <div className="relative z-10">
@@ -482,11 +294,11 @@ export default function DashboardView({
 
         <FadeContent
           key={`mentor-body-${viewKey}`}
-          blur={5}
-          duration={0.65}
-          stagger={0.1}
+          blur={false}
+          duration={0.45}
+          stagger={0.07}
           trigger="mount"
-          delay={0.12}
+          delay={0.08}
           className="space-y-6"
         >
           {/* Recent Questions from Students Preview */}
@@ -745,7 +557,7 @@ export default function DashboardView({
           <div className="pointer-events-none absolute inset-0">
             <Particles
               particleColors={YEAR_PARTICLE_COLORS[studentYear] || YEAR_PARTICLE_COLORS[1]}
-              particleCount={115}
+              particleCount={75}
               particleSpread={10}
               speed={0.35}
               particleBaseSize={80}
@@ -754,10 +566,11 @@ export default function DashboardView({
               hoverEffect="parallax"
               alphaParticles={true}
               connections={true}
-              connectionDistance={95}
-              glow={0.5}
+              connectionDistance={85}
+              glow={0.45}
               twinkle={0.35}
               opacity={0.55}
+              pixelRatio={1.25}
             />
           </div>
           <div className="relative z-10 max-w-3xl space-y-3">
@@ -1046,7 +859,7 @@ export default function DashboardView({
                       </button>
                     )}
                     <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                      Follow Steps 1 → {activeGoalPlan.steps.length} in order
+                      Follow Steps 1 → {(activeGoalPlan.steps || []).filter(Boolean).length} in order
                     </span>
                   </div>
                 </div>
@@ -1060,12 +873,12 @@ export default function DashboardView({
                 <FadeContent
                   key={`goal-steps-${viewKey}-${safeGoalIdx}-${activeGoalPlan.goal}`}
                   className="grid grid-cols-1 md:grid-cols-2 gap-3.5"
-                  blur={4}
-                  duration={0.45}
-                  stagger={0.07}
+                  blur={false}
+                  duration={0.35}
+                  stagger={0.05}
                   trigger="mount"
                 >
-                  {activeGoalPlan.steps.map((step) => {
+                  {(activeGoalPlan.steps || []).filter(Boolean).map((step) => {
                     const isDone = !!(step.linkedTaskId && completedTasks.includes(step.linkedTaskId));
                     return (
                       <div
@@ -1336,11 +1149,11 @@ export default function DashboardView({
           <FadeContent
             key={`opps-${viewKey}`}
             className="space-y-3"
-            blur={6}
-            duration={0.6}
-            stagger={0.08}
+            blur={false}
+            duration={0.45}
+            stagger={0.06}
             trigger="scroll"
-            threshold={0.1}
+            threshold={0.08}
           >
             {topOpps.map((opp) => (
               <div
@@ -1417,11 +1230,11 @@ export default function DashboardView({
           <FadeContent
             key={`mentors-${viewKey}`}
             className="space-y-3"
-            blur={6}
-            duration={0.6}
-            stagger={0.08}
+            blur={false}
+            duration={0.45}
+            stagger={0.06}
             trigger="scroll"
-            threshold={0.1}
+            threshold={0.08}
           >
             {topMentors.map((mentor) => (
               <div

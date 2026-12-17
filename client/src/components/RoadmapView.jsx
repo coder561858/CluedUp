@@ -360,7 +360,7 @@ export default function RoadmapView({
                   {customGoalPlans.map((plan) => {
                     const customMilestoneId = `custom-goal-${plan.goal}`;
                     const isExpanded = isMilestoneExpanded(customMilestoneId);
-                    const steps = plan.steps || [];
+                    const steps = (plan.steps || []).filter(Boolean);
                     const doneCount = steps.filter(s => s.linkedTaskId && completedTasks.includes(s.linkedTaskId)).length;
                     const allDone = steps.length > 0 && doneCount === steps.length;
 

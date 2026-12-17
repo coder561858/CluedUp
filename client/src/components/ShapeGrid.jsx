@@ -325,6 +325,7 @@ export default function ShapeGrid({
       width: 1,
       height: 1,
       ratio: 1,
+      rect: null,
       view: flatView(1, 1),
       offsetX: 0,
       offsetY: 0,
@@ -349,13 +350,14 @@ export default function ShapeGrid({
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
       const view = viewFor(s.tiltX, s.tiltY, width, height, s.cellSize);
-      let ratio = s.dpr ?? Math.min(window.devicePixelRatio || 1, 2);
+      let ratio = s.dpr ?? Math.min(window.devicePixelRatio || 1, 1.5);
       const pixels = view.width * view.height * ratio * ratio;
       if (pixels > MAX_PIXELS) ratio *= Math.sqrt(MAX_PIXELS / pixels);
       state.width = width;
       state.height = height;
       state.ratio = ratio;
       state.view = view;
+      state.rect = container.getBoundingClientRect();
       const pixelWidth = Math.max(1, Math.round(view.width * ratio));
       const pixelHeight = Math.max(1, Math.round(view.height * ratio));
       if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -456,7 +458,9 @@ export default function ShapeGrid({
     };
 
     const draw = () => {
-      const s = settingsRef.current;
+      if (canvas.width <= 0 || canvas.height <= 0) return;
+      try {
+        const s = settingsRef.current;
       const { view, ratio } = state;
       const layout = layoutFor(s.shape, s.cellSize);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -473,7 +477,9 @@ export default function ShapeGrid({
       const [i0, i1, j0, j1] = range(layout, size);
       const markers = s.shape === 'cross' || s.shape === 'dot';
       const elapsed = state.time - state.startedAt;
-      const introRadius = s.intro && !reduce ? elapsed * view.reach * 1.8 : Infinity;
+      const introLimit = view.reach * 1.45 + size * 6;
+      const introSweep = elapsed * view.reach * 1.8;
+      const introRadius = s.intro && !reduce && introSweep <= introLimit ? introSweep : Infinity;
       const originX = state.width / 2;
       const originY = state.height / 2;
       const centerX = originX + state.offsetX;
@@ -535,10 +541,15 @@ export default function ShapeGrid({
           if (s.twinkle > 0 && !reduce) {
             const seed = hash(i, j);
             const wave = Math.sin(state.time * (0.35 + seed * 0.5) + seed * 40);
-            const sparkle = s.twinkle * 0.7 * Math.max(0, wave) ** 18;
-            if (sparkle > value) {
-              value = sparkle;
-              hue = seed * 360;
+            if (wave > 0) {
+              const w2 = wave * wave;
+              const w4 = w2 * w2;
+              const w8 = w4 * w4;
+              const sparkle = s.twinkle * 0.7 * (w8 * w8 * w2);
+              if (sparkle > value) {
+                value = sparkle;
+                hue = seed * 360;
+              }
             }
           }
           if (introRadius !== Infinity) {
@@ -557,20 +568,26 @@ export default function ShapeGrid({
           ctx.beginPath();
           traceCell(ctx, s.shape, layout, size, i, j, x, y, markers ? value * size * 0.08 : s.lineWidth * 0.5);
           if (markers) {
-            ctx.globalAlpha = Math.min(1, value);
-            if (glowing) {
-              ctx.shadowColor = color;
-              ctx.shadowBlur = s.glow * 14 * value;
-            }
             if (s.shape === 'dot') {
+              if (glowing) {
+                ctx.globalAlpha = Math.min(1, value) * 0.25 * s.glow;
+                ctx.fillStyle = color;
+                ctx.fill();
+              }
+              ctx.globalAlpha = Math.min(1, value);
               ctx.fillStyle = color;
               ctx.fill();
             } else {
               ctx.strokeStyle = color;
+              if (glowing) {
+                ctx.globalAlpha = Math.min(1, value) * 0.24 * s.glow;
+                ctx.lineWidth = s.lineWidth * (2 + value * 1.2);
+                ctx.stroke();
+              }
+              ctx.globalAlpha = Math.min(1, value);
               ctx.lineWidth = s.lineWidth * (1 + value * 0.6);
               ctx.stroke();
             }
-            ctx.shadowBlur = 0;
             continue;
           }
           if (s.fillOpacity > 0) {
@@ -578,15 +595,15 @@ export default function ShapeGrid({
             ctx.fillStyle = s.rainbow ? color : s.hoverFillColor;
             ctx.fill();
           }
-          ctx.globalAlpha = Math.min(1, value) * 0.85;
-          if (glowing) {
-            ctx.shadowColor = color;
-            ctx.shadowBlur = s.glow * 16 * value;
-          }
           ctx.strokeStyle = color;
+          if (glowing) {
+            ctx.globalAlpha = Math.min(1, value) * 0.24 * s.glow;
+            ctx.lineWidth = s.lineWidth * (1.8 + s.glow * 2.2);
+            ctx.stroke();
+          }
+          ctx.globalAlpha = Math.min(1, value) * 0.85;
           ctx.lineWidth = s.lineWidth;
           ctx.stroke();
-          ctx.shadowBlur = 0;
         }
       }
       ctx.globalAlpha = 1;
@@ -603,15 +620,21 @@ export default function ShapeGrid({
         ctx.fillRect(left, top, view.width, view.height);
         ctx.globalCompositeOperation = 'source-over';
       }
+      } catch {
+        // Ignore transient 2D canvas draw errors during window hide/restore
+      }
     };
 
     const frame = now => {
       state.raf = 0;
-      if (!state.alive) return;
+      if (!state.alive || !state.visible || document.hidden) return;
+      if (state.last && now - state.last < 14.5) {
+        state.raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       const dt = state.last ? Math.min(0.05, (now - state.last) / 1000) : 1 / 60;
       state.last = now;
-      resize();
       if (!state.started) {
         state.started = true;
         state.startedAt = state.time;
@@ -644,16 +667,16 @@ export default function ShapeGrid({
             state.spotPower < 0.005 &&
             state.time - state.startedAt > 3
           : false);
-      if (!settled && state.visible) state.raf = requestAnimationFrame(frame);
+      if (!settled && state.visible && !document.hidden) state.raf = requestAnimationFrame(frame);
       else state.last = 0;
     };
 
     const wake = () => {
-      if (!state.raf && state.alive && state.visible) state.raf = requestAnimationFrame(frame);
+      if (!state.raf && state.alive && state.visible && !document.hidden) state.raf = requestAnimationFrame(frame);
     };
 
     const pointFrom = event => {
-      const rect = container.getBoundingClientRect();
+      const rect = state.rect || (state.rect = container.getBoundingClientRect());
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
       if (x < 0 || y < 0 || x > rect.width || y > rect.height) return null;
@@ -710,10 +733,20 @@ export default function ShapeGrid({
     });
     visibility.observe(container);
 
+    const onVisibility = () => {
+      state.last = 0;
+      if (!document.hidden) wake();
+    };
+    const onScroll = () => {
+      state.rect = null;
+    };
+
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
     window.addEventListener('blur', onLeave);
+    document.addEventListener('visibilitychange', onVisibility);
 
     engineRef.current = {
       redraw: () => {
@@ -733,8 +766,10 @@ export default function ShapeGrid({
       visibility.disconnect();
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('scroll', onScroll);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('blur', onLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
       engineRef.current = null;
     };
   }, []);
